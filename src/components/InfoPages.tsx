@@ -90,7 +90,7 @@ function PrivacyPolicy() {
             'Business data you or your AI employees collect: leads, appointment requests, knowledge-base content, and settings.',
             'Chat and conversation content: messages that visitors send to the chat widget and the AI replies.',
             'Free AI audit submissions: the business details and contact information you submit.',
-            'Technical data: error reports and basic diagnostics used to keep the service reliable.',
+            'Technical data: error reports, basic diagnostics, and website usage events used to operate and improve the service.',
           ]}
         />
       </Section>
@@ -113,6 +113,8 @@ function PrivacyPolicy() {
             'Vercel: website hosting.',
             'OpenAI: generates AI replies. Chat messages are sent to OpenAI to produce a response.',
             'Cloudflare Turnstile: bot protection on public forms and chat.',
+            'Google Analytics: website usage measurement when configured for the site.',
+            'Vercel Analytics: aggregated website usage measurement.',
             'Resend: delivery of account emails.',
             'Sentry: error monitoring.',
           ]}

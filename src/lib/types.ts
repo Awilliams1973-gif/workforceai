@@ -21,6 +21,8 @@ export type View =
   | 'refund'
   | 'contact';
 
+export type AuthMode = 'signin' | 'signup';
+
 export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'won' | 'lost';
 
 export type Lead = {

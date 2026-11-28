@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { MessageSquare, X, Send, Bot, UserCircle, Sparkles } from 'lucide-react';
 import TurnstileWidget from '@/components/TurnstileWidget';
+import { useAppStore } from '@/lib/store';
 
 interface ChatMsg {
   id: string;
@@ -13,7 +14,7 @@ const receptionistAvailable = Boolean(import.meta.env.VITE_SUPABASE_URL && impor
 const turnstileEnabled = Boolean(import.meta.env.VITE_TURNSTILE_SITE_KEY);
 
 export default function ChatWidget() {
-  const [open, setOpen] = useState(false);
+  const { chatOpen: open, setChatOpen } = useAppStore();
   const [messages, setMessages] = useState<ChatMsg[]>([
     { id: 'greeting', sender: 'ai', text: GREETING },
   ]);
@@ -224,7 +225,7 @@ export default function ChatWidget() {
     <>
       {!open && receptionistAvailable && (
         <button
-          onClick={() => setOpen(true)}
+          onClick={() => setChatOpen(true)}
           className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg transition-all duration-200 hover:bg-teal-700 hover:shadow-xl active:scale-95"
           aria-label="Open chat"
         >
@@ -260,7 +261,7 @@ export default function ChatWidget() {
               </div>
             </div>
             <button
-              onClick={() => setOpen(false)}
+              onClick={() => setChatOpen(false)}
               className="rounded-lg p-1.5 text-teal-100 transition-colors hover:bg-teal-500 hover:text-white"
               aria-label="Close chat"
             >

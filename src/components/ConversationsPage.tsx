@@ -26,6 +26,7 @@ interface ChatMessageRow {
 
 interface ConversationRow {
   id: string;
+  business_id?: string | null;
   session_id: string;
   visitor_name: string | null;
   visitor_email: string | null;
@@ -147,12 +148,16 @@ export default function ConversationsPage() {
           <button
             onClick={fetchConversations}
             disabled={loading}
+            aria-label="Refresh conversations"
             className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
           >
             <RefreshCw className={'h-4 w-4 ' + (loading ? 'animate-spin' : '')} />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto">
+          {error && !active && (
+            <p role="alert" className="border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700">{error}</p>
+          )}
           {loading ? (
             <LoadingSkeleton variant="list" rows={6} label="Loading conversations" />
           ) : conversations.length === 0 ? (
@@ -162,7 +167,7 @@ export default function ConversationsPage() {
               </div>
               <h3 className="mt-4 text-sm font-semibold text-slate-900">No conversations yet</h3>
               <p className="mt-1 px-6 text-xs text-slate-500">
-                When visitors chat with your AI Receptionist, their conversations will appear here.
+                Conversations and inquiries available to your account will appear here.
               </p>
             </div>
           ) : (
@@ -237,7 +242,7 @@ export default function ConversationsPage() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              {humanTakeover[active.id] ? (
+              {active.business_id ? null : humanTakeover[active.id] ? (
                 <span className="badge bg-blue-100 text-blue-700">
                   <UserCircle className="h-3 w-3" />
                   You're handling this
@@ -254,7 +259,7 @@ export default function ConversationsPage() {
           {/* AI actions summary */}
           <div className="border-b border-slate-200 bg-teal-50 px-5 py-2.5">
             <div className="flex flex-wrap items-center gap-3 text-xs text-teal-700">
-              <span className="inline-flex items-center gap-1.5 font-medium"><Bot className="h-3.5 w-3.5" /> AI actions:</span>
+              <span className="inline-flex items-center gap-1.5 font-medium"><Bot className="h-3.5 w-3.5" /> {active.business_id ? 'Inquiry:' : 'AI actions:'}</span>
               <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3 w-3" /> {active.messages?.length || 0} messages</span>
               {active.visitor_email && <span className="inline-flex items-center gap-1"><Mail className="h-3 w-3" /> Email captured</span>}
               {active.visitor_phone && <span className="inline-flex items-center gap-1"><Phone className="h-3 w-3" /> Phone captured</span>}
@@ -304,7 +309,9 @@ export default function ConversationsPage() {
 
           {/* Input */}
           <div className="border-t border-slate-200 bg-white p-4">
-            {humanTakeover[active.id] ? (
+            {active.business_id ? (
+              <p className="text-sm text-slate-500">This is an inquiry. Follow up using the contact details above.</p>
+            ) : humanTakeover[active.id] ? (
               <div className="flex items-center gap-2">
                 <input
                   className="input flex-1"

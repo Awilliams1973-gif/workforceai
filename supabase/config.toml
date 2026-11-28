@@ -1,6 +1,9 @@
 [functions.ai-chat]
 verify_jwt = false
 
+[functions.customer-inquiry]
+verify_jwt = false
+
 [functions.audit-submit]
 verify_jwt = false
 

@@ -1,10 +1,13 @@
 import { create } from 'zustand';
-import type { View } from './types';
+import type { AuthMode, View } from './types';
 import type { User } from '@supabase/supabase-js';
 
 type AppState = {
   view: View;
-  setView: (v: View) => void;
+  authMode: AuthMode;
+  setView: (v: View, authMode?: AuthMode) => void;
+  chatOpen: boolean;
+  setChatOpen: (open: boolean) => void;
   mobileNavOpen: boolean;
   setMobileNavOpen: (open: boolean) => void;
   user: User | null;
@@ -28,8 +31,14 @@ export const viewFromPath = (pathname: string): View => {
 
 export const useAppStore = create<AppState>((set) => ({
   view: typeof window === 'undefined' ? 'home' : viewFromPath(window.location.pathname),
-  setView: (v) => {
-    set({ view: v, mobileNavOpen: false });
+  authMode: 'signup',
+  setView: (v, authMode) => {
+    set({
+      view: v,
+      chatOpen: false,
+      mobileNavOpen: false,
+      ...(v === 'auth' ? { authMode: authMode ?? 'signup' } : {}),
+    });
     const targetPath = infoViewPaths[v];
     const onInfoPath = Object.values(infoViewPaths).includes(window.location.pathname);
     if (targetPath && window.location.pathname !== targetPath) {
@@ -39,6 +48,8 @@ export const useAppStore = create<AppState>((set) => ({
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   },
+  chatOpen: false,
+  setChatOpen: (open) => set({ chatOpen: open }),
   mobileNavOpen: false,
   setMobileNavOpen: (open) => set({ mobileNavOpen: open }),
   user: null,

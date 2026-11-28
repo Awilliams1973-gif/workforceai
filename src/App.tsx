@@ -307,6 +307,7 @@ function App({ initialPath = '/' }: { initialPath?: string }) {
   if (view === 'auth') {
     return (
       <AuthPage
+        initialMode={appState.authMode}
         passwordRecovery={passwordRecovery}
         onPasswordRecoveryComplete={() => setPasswordRecovery(false)}
       />

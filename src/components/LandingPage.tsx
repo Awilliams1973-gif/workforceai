@@ -86,7 +86,7 @@ const faqs = [
 ];
 
 export default function LandingPage() {
-  const { setView } = useAppStore();
+  const { setView, setChatOpen } = useAppStore();
 
   return (
     <div className="bg-white">
@@ -121,16 +121,16 @@ export default function LandingPage() {
                 <span className="text-teal-600">growing your business</span>
               </h1>
               <p className="mt-5 max-w-xl text-lg text-slate-600">
-                Never miss a customer again. AI employees that answer calls and chats, capture
+                Never miss a customer again. AI employees that answer website chats, capture
                 appointment requests, follow up with leads, and request reviews — 24 hours a day, 7 days a
-                week.
+                week. Phone support can be connected when you’re ready.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-start">
                 <button type="button" onClick={() => setView('audit')} className="btn-primary w-full text-base sm:w-auto">
                   <Sparkles className="h-5 w-5" />
                   Get Your Free AI Audit
                 </button>
-                <button type="button" onClick={() => setView('auth')} className="btn-secondary w-full text-base sm:w-auto">
+                <button type="button" onClick={() => setChatOpen(true)} className="btn-secondary w-full text-base sm:w-auto">
                   See Live Demo
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -159,13 +159,15 @@ export default function LandingPage() {
               <div className="h-3 w-3 rounded-full bg-yellow-400" />
               <div className="h-3 w-3 rounded-full bg-green-400" />
             </div>
-            <span className="ml-2 text-xs font-medium text-slate-500">AI Receptionist — Live Chat</span>
+            <span className="ml-2 text-xs font-medium text-slate-500">AI Receptionist — Example conversation</span>
             <span className="ml-auto flex items-center gap-1 text-xs font-medium text-green-600">
-              <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-              Online
+              Demo
             </span>
           </div>
           <div className="space-y-3 p-5">
+            <p className="text-center text-xs font-medium text-slate-500">
+              Illustrative demo: sample business details, pricing, availability, and results.
+            </p>
             <div className="flex justify-end">
               <div className="max-w-[75%] rounded-2xl rounded-tr-sm bg-teal-600 px-4 py-2.5 text-sm text-white">
                 Hi, I have a kitchen pipe leaking. Can someone come today?
@@ -200,7 +202,7 @@ export default function LandingPage() {
               <TrendingUp className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Leads this week</p>
+              <p className="text-xs text-slate-500">Sample leads this week</p>
               <p className="text-sm font-bold text-slate-900">+47</p>
             </div>
           </div>

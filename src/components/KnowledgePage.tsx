@@ -61,7 +61,7 @@ export default function KnowledgePage() {
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Knowledge Base</h1>
-          <p className="mt-1 text-sm text-slate-500">Your AI employees use this to answer customers accurately.</p>
+          <p className="mt-1 text-sm text-slate-500">Preview example knowledge items.</p>
         </div>
         <button onClick={() => setShowAdd(true)} className="btn-primary">
           <Plus className="h-4 w-4" />
@@ -73,7 +73,7 @@ export default function KnowledgePage() {
       <div className="flex items-start gap-3 rounded-xl bg-teal-50 p-4 ring-1 ring-inset ring-teal-200">
         <Sparkles className="mt-0.5 h-5 w-5 flex-shrink-0 text-teal-600" />
         <p className="text-sm text-teal-800">
-          The more details you add here, the more accurately your AI employees can answer customer questions. Add your services, prices, FAQs, hours, and policies.
+          Preview only: changes on this page are not saved and are not used to answer customers.
         </p>
       </div>
 

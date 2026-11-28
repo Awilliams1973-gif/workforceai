@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Analytics } from '@vercel/analytics/react';
+import GoogleAnalytics from './components/GoogleAnalytics';
 import * as Sentry from '@sentry/react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { redactPII } from './lib/sentry-redaction';
@@ -81,6 +82,7 @@ const app = (
     <Sentry.ErrorBoundary fallback={<ErrorBoundary><div>Error</div></ErrorBoundary>}>
       <ErrorBoundary>
         <App />
+        <GoogleAnalytics />
         <Analytics />
       </ErrorBoundary>
     </Sentry.ErrorBoundary>

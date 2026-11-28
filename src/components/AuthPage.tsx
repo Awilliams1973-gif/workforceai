@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { supabase, supabaseConfigured, SUPABASE_CONFIG_MESSAGE } from '@/lib/supabase';
 import { useAppStore } from '@/lib/store';
+import type { AuthMode } from '@/lib/types';
 import { Headset, ArrowLeft, Sparkles, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 type AuthPageProps = {
+  initialMode?: AuthMode;
   passwordRecovery?: boolean;
   onPasswordRecoveryComplete?: () => void;
 };
@@ -19,11 +21,12 @@ function passwordPolicyError(value: string): string | null {
 }
 
 export default function AuthPage({
+  initialMode = 'signup',
   passwordRecovery = false,
   onPasswordRecoveryComplete,
 }: AuthPageProps) {
   const { setView, setUser, setIsAdmin } = useAppStore();
-  const [mode, setMode] = useState<'signin' | 'signup'>('signup');
+  const [mode, setMode] = useState<AuthMode>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
