@@ -43,12 +43,18 @@ export default function ReceptionistPage() {
         </div>
         <button
           onClick={() => toggleStatus(receptionist.id)}
+          disabled
+          title="This control is a preview and does not change a live service"
           className={`btn-secondary ${receptionist.status === 'active' ? 'text-amber-600 ring-amber-200 hover:bg-amber-50' : 'text-teal-600 ring-teal-200 hover:bg-teal-50'}`}
         >
           <Power className="h-4 w-4" />
           {receptionist.status === 'active' ? 'Pause' : 'Activate'}
         </button>
       </div>
+
+      <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        Preview only: the status, statistics, channels, and controls on this page are examples, not live customer services.
+      </p>
 
       {/* Status banner */}
       <div className={`flex items-center gap-3 rounded-xl p-4 ${
@@ -63,8 +69,8 @@ export default function ReceptionistPage() {
           </p>
           <p className="text-xs text-slate-500">
             {receptionist.status === 'active'
-              ? 'Currently answering customer chats on your website and capturing leads.'
-              : 'Customers will not be answered until you reactivate.'}
+              ? 'Example status; this does not confirm a customer website connection.'
+              : 'Example status; this control does not affect a live service.'}
           </p>
         </div>
       </div>
@@ -81,7 +87,7 @@ export default function ReceptionistPage() {
         <h2 className="text-base font-semibold text-slate-900">Connected channels</h2>
         <p className="mt-1 text-sm text-slate-500">Where your AI Receptionist answers customers.</p>
         <div className="mt-4 space-y-3">
-          <ChannelRow icon={MessageSquare} name="Website chat" status="connected" desc="Live on your website" />
+          <ChannelRow icon={MessageSquare} name="Website chat" status="ready" desc="Example only; not a confirmed connection" />
           <ChannelRow icon={Phone} name="Phone line" status="ready" desc="Connect your existing phone number to enable AI call answering" />
           <ChannelRow icon={MessageSquare} name="SMS / Text" status="ready" desc="Enable two-way texting with customers" />
         </div>
@@ -170,7 +176,7 @@ function ChannelRow({ icon: Icon, name, status, desc }: { icon: typeof Phone; na
       {status === 'connected' ? (
         <span className="badge bg-green-100 text-green-700"><CheckCircle2 className="h-3 w-3" /> Connected</span>
       ) : (
-        <button className="btn-ghost text-xs">
+        <button className="btn-ghost text-xs" disabled title="This control is a preview">
           <Settings2 className="h-3.5 w-3.5" />
           Connect
         </button>

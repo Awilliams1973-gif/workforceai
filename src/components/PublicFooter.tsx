@@ -2,7 +2,7 @@ import { Headset, Twitter, Linkedin, Facebook } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 
 export default function PublicFooter() {
-  const { setView, view } = useAppStore();
+  const { setView, setChatOpen, view } = useAppStore();
 
   const scrollToSection = (sectionId: string) => {
     if (view !== 'home') {
@@ -48,7 +48,7 @@ export default function PublicFooter() {
             <h4 className="text-sm font-semibold text-white">Product</h4>
             <ul className="mt-3 space-y-2 text-sm">
               <li><button type="button" onClick={() => setView('audit')} className="text-slate-400 hover:text-white">Free AI Audit</button></li>
-              <li><button type="button" onClick={() => setView('auth')} className="text-slate-400 hover:text-white">Live Demo</button></li>
+              <li><button type="button" onClick={() => setChatOpen(true)} className="text-slate-400 hover:text-white">Live Demo</button></li>
             </ul>
           </div>
 

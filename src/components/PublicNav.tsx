@@ -57,7 +57,7 @@ export default function PublicNav() {
               </button>
             </>
           ) : (
-            <button onClick={() => setView('auth')} className="btn-ghost">
+            <button onClick={() => setView('auth', 'signin')} className="btn-ghost">
               Sign in
             </button>
           )}
@@ -127,7 +127,7 @@ function MobileNav() {
                   </button>
                 </>
               ) : (
-                <button onClick={() => { setMobileNavOpen(false); setView('auth'); }} className="btn-secondary w-full">
+                <button onClick={() => { setMobileNavOpen(false); setView('auth', 'signin'); }} className="btn-secondary w-full">
                   Sign in
                 </button>
               )}
