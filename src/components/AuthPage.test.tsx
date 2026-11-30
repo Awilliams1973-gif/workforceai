@@ -16,7 +16,7 @@ vi.mock('@/lib/supabase', () => ({
   SUPABASE_CONFIG_MESSAGE: 'Supabase is not configured.',
 }));
 
-describe('AuthPage password recovery', () => {
+describe('AuthPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     window.scrollTo = (() => undefined) as typeof window.scrollTo;
@@ -32,6 +32,13 @@ describe('AuthPage password recovery', () => {
       created_at: '2026-10-18T00:00:00.000Z',
     };
     vi.mocked(supabase.auth.updateUser).mockResolvedValue({ data: { user }, error: null });
+  });
+
+  it('starts in sign-in mode when requested', () => {
+    render(<AuthPage initialMode="signin" />);
+
+    expect(screen.getByRole('heading', { name: 'Sign in to your dashboard' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument();
   });
 
   it('sends a reset link to the entered email', async () => {

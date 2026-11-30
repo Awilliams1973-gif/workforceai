@@ -8,7 +8,7 @@ describe('info pages', () => {
   beforeEach(() => {
     window.scrollTo = (() => undefined) as typeof window.scrollTo;
     window.history.pushState({}, '', '/');
-    useAppStore.setState({ view: 'home' });
+    useAppStore.setState({ view: 'home', chatOpen: false, authMode: 'signup' });
   });
 
   it('maps known paths to views and defaults to home', () => {
@@ -40,6 +40,14 @@ describe('info pages', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Contact' }));
     expect(window.location.pathname).toBe('/contact');
+  });
+
+  it('opens the live demo chat from the footer', () => {
+    render(<PublicFooter />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Live Demo' }));
+
+    expect(useAppStore.getState().chatOpen).toBe(true);
   });
 
   it('returns the URL to the home path when leaving an info page', () => {
