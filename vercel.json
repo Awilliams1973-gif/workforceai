@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/:l([a-z0-9])",
+      "destination": "/?utm_source=heycatch&utm_campaign=:l",
+      "statusCode": 302
+    },
+    {
       "source": "/pricing",
       "destination": "/#pricing",
       "permanent": false
@@ -29,7 +34,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://va.vercel-scripts.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://dbxfqxewaavrmjtnewjm.supabase.co wss://dbxfqxewaavrmjtnewjm.supabase.co https://o4512104801173504.ingest.us.sentry.io https://challenges.cloudflare.com https://va.vercel-scripts.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://va.vercel-scripts.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://dbxfqxewaavrmjtnewjm.supabase.co wss://dbxfqxewaavrmjtnewjm.supabase.co https://o4512104801173504.ingest.us.sentry.io https://challenges.cloudflare.com https://va.vercel-scripts.com https://www.google-analytics.com https://region1.google-analytics.com https://in.heycatch.ai; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
         },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
@@ -43,6 +48,9 @@
     { "source": "/terms", "destination": "/terms/index.html" },
     { "source": "/refund", "destination": "/refund/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/vs/rosie", "destination": "/vs/rosie/index.html" },
+    { "source": "/vs/answering-service", "destination": "/vs/answering-service/index.html" },
+    { "source": "/changelog", "destination": "/changelog/index.html" },
     { "source": "/dashboard", "destination": "/" },
     { "source": "/dashboard/", "destination": "/" }
   ]

@@ -1,27 +1,9 @@
-import { Headset, Twitter, Linkedin, Facebook } from 'lucide-react';
+import { Headset, Facebook, Linkedin } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
+import { FOUNDER } from '@/lib/founder';
 
 export default function PublicFooter() {
-  const { setView, setChatOpen, view } = useAppStore();
-
-  const scrollToSection = (sectionId: string) => {
-    if (view !== 'home') {
-      setView('home');
-      setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
-      return;
-    }
-
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const scrollToTop = () => {
-    if (view !== 'home') {
-      setView('home');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const { setView, setChatOpen } = useAppStore();
 
   return (
     <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
@@ -38,9 +20,26 @@ export default function PublicFooter() {
               Your AI Employee for growing your business. Never miss a customer again.
             </p>
             <div className="mt-4 flex gap-3">
-              <button type="button" aria-label="Back to top" onClick={scrollToTop} className="text-slate-400 transition-colors hover:text-teal-400"><Twitter className="h-5 w-5" /></button>
-              <button type="button" aria-label="Scroll to how it works" onClick={() => scrollToSection('how-it-works')} className="text-slate-400 transition-colors hover:text-teal-400"><Linkedin className="h-5 w-5" /></button>
-              <button type="button" aria-label="Scroll to AI employees" onClick={() => scrollToSection('ai-employees')} className="text-slate-400 transition-colors hover:text-teal-400"><Facebook className="h-5 w-5" /></button>
+              <a
+                href="https://www.facebook.com/profile.php?id=61596729778561"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WorkforceAI on Facebook"
+                className="text-slate-400 transition-colors hover:text-teal-400"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
+              {FOUNDER && (
+                <a
+                  href={FOUNDER.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${FOUNDER.name} on LinkedIn`}
+                  className="text-slate-400 transition-colors hover:text-teal-400"
+                >
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -49,6 +48,9 @@ export default function PublicFooter() {
             <ul className="mt-3 space-y-2 text-sm">
               <li><button type="button" onClick={() => setView('audit')} className="text-slate-400 hover:text-white">Free AI Audit</button></li>
               <li><button type="button" onClick={() => setChatOpen(true)} className="text-slate-400 hover:text-white">Live Demo</button></li>
+              <li><button type="button" onClick={() => setView('vs-rosie')} className="text-slate-400 hover:text-white">WorkforceAI vs Rosie</button></li>
+              <li><button type="button" onClick={() => setView('vs-answering-service')} className="text-slate-400 hover:text-white">vs a human answering service</button></li>
+              <li><button type="button" onClick={() => setView('changelog')} className="text-slate-400 hover:text-white">Changelog</button></li>
             </ul>
           </div>
 

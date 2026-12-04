@@ -1,8 +1,8 @@
-import { expect, test } from '@playwright/test';
+﻿import { expect, test } from '@playwright/test';
 
 test('landing page renders the primary marketing sections', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Your AI Employee for growing your business' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The AI answering service for plumbers, HVAC and local trades' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How it works', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Meet your AI employees', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Frequently asked questions', exact: true })).toBeVisible();
@@ -41,5 +41,5 @@ test('public navigation returns home from audit page', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /free ai audit/i }).first().click();
   await page.getByRole('button', { name: /workforceai/i }).first().click();
-  await expect(page.getByRole('heading', { name: 'Your AI Employee for growing your business' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The AI answering service for plumbers, HVAC and local trades' })).toBeVisible();
 });

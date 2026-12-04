@@ -44,6 +44,24 @@ const publicRoutes = [
     title: 'Contact WorkforceAI',
     description: 'Contact the WorkforceAI team for help, questions, or a product demo.',
   },
+  {
+    path: '/vs/rosie',
+    output: 'vs/rosie/index.html',
+    title: 'WorkforceAI vs Rosie: Pricing and Features Compared',
+    description: 'Compare WorkforceAI and Rosie for small local businesses: flat monthly pricing versus minute plans, free plan, and where each one answers.',
+  },
+  {
+    path: '/vs/answering-service',
+    output: 'vs/answering-service/index.html',
+    title: 'WorkforceAI vs a Human Answering Service',
+    description: 'Flat $0, $49 or $149 monthly plans versus a metered human answering service. See which fits a plumbing, HVAC, electrical or roofing business.',
+  },
+  {
+    path: '/changelog',
+    output: 'changelog/index.html',
+    title: 'WorkforceAI Changelog',
+    description: 'Dated list of what has shipped in WorkforceAI.',
+  },
 ];
 
 function replaceMeta(html, expression, replacement) {

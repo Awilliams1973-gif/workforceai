@@ -1,4 +1,4 @@
-import { useAppStore } from '@/lib/store';
+﻿import { useAppStore } from '@/lib/store';
 import { Headset, Menu, X, Sparkles } from 'lucide-react';
 
 export default function PublicNav() {
@@ -8,6 +8,7 @@ export default function PublicNav() {
     { label: 'How it works', target: 'how-it-works' },
     { label: 'AI Employees', target: 'ai-employees' },
     { label: 'Industries', target: 'industries' },
+    { label: 'Pricing', target: 'pricing' },
     { label: 'FAQ', target: 'faq' },
   ];
 
@@ -23,7 +24,7 @@ export default function PublicNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <button onClick={() => setView('home')} className="flex items-center gap-2">
+        <button onClick={() => setView('home')} className="flex min-h-11 items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
             <Headset className="h-5 w-5" />
           </div>
@@ -57,9 +58,14 @@ export default function PublicNav() {
               </button>
             </>
           ) : (
-            <button onClick={() => setView('auth', 'signin')} className="btn-ghost">
-              Sign in
-            </button>
+            <>
+              <button onClick={() => setView('auth', 'signin')} className="btn-ghost">
+                Sign in
+              </button>
+              <button onClick={() => setView('auth', 'signup')} className="btn-secondary">
+                Start free
+              </button>
+            </>
           )}
           <button onClick={() => setView('audit')} className="btn-primary">
             <Sparkles className="h-4 w-4" />
@@ -80,6 +86,7 @@ function MobileNav() {
     { label: 'How it works', target: 'how-it-works' },
     { label: 'AI Employees', target: 'ai-employees' },
     { label: 'Industries', target: 'industries' },
+    { label: 'Pricing', target: 'pricing' },
     { label: 'FAQ', target: 'faq' },
   ];
 
@@ -127,9 +134,14 @@ function MobileNav() {
                   </button>
                 </>
               ) : (
-                <button onClick={() => { setMobileNavOpen(false); setView('auth', 'signin'); }} className="btn-secondary w-full">
-                  Sign in
-                </button>
+                <>
+                  <button onClick={() => { setMobileNavOpen(false); setView('auth', 'signin'); }} className="btn-secondary w-full">
+                    Sign in
+                  </button>
+                  <button onClick={() => { setMobileNavOpen(false); setView('auth', 'signup'); }} className="btn-secondary w-full">
+                    Start free
+                  </button>
+                </>
               )}
               <button onClick={() => { setMobileNavOpen(false); setView('audit'); }} className="btn-primary w-full">
                 Free AI Audit

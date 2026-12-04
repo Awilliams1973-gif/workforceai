@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 import { Mail } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { View } from '@/lib/types';
+import { FOUNDER } from '@/lib/founder';
 
 const CONTACT_EMAIL = 'altwanwilliams22@gmail.com';
-const LAST_UPDATED = 'October 25, 2026';
+const LAST_UPDATED = 'December 2, 2026';
 
 type InfoView = Extract<View, 'about' | 'privacy' | 'terms' | 'refund' | 'contact'>;
 
@@ -38,6 +39,29 @@ function EmailLink() {
 function AboutPage() {
   return (
     <>
+      {FOUNDER && (
+        <div className="mb-8 flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          {FOUNDER.photoUrl && (
+            <img src={FOUNDER.photoUrl} alt={`${FOUNDER.name}, founder of WorkforceAI`} className="h-16 w-16 rounded-full object-cover" />
+          )}
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900">Why {FOUNDER.name} built WorkforceAI</h2>
+            <div className="mt-2 space-y-2 text-slate-600">
+              {FOUNDER.story.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <a
+              href={FOUNDER.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block font-medium text-teal-600 hover:text-teal-700"
+            >
+              {FOUNDER.name} on LinkedIn
+            </a>
+          </div>
+        </div>
+      )}
       <p className="text-lg leading-relaxed text-slate-700">
         WorkforceAI helps local service businesses respond to customers faster, capture more opportunities, and spend less time tied to the phone. We bring practical AI assistance into the everyday work of plumbing, HVAC, electrical, roofing, and contracting teams.
       </p>
@@ -115,6 +139,7 @@ function PrivacyPolicy() {
             'Cloudflare Turnstile: bot protection on public forms and chat.',
             'Google Analytics: website usage measurement when configured for the site.',
             'Vercel Analytics: aggregated website usage measurement.',
+            'HeyCatch: website and application usage measurement.',
             'Resend: delivery of account emails.',
             'Sentry: error monitoring.',
           ]}

@@ -1,6 +1,23 @@
-import { useAppStore } from '@/lib/store';
+﻿import { useAppStore } from '@/lib/store';
 import { demoEmployees } from '@/lib/demo-data';
 import { PLANS } from '@/lib/stripe';
+import { testimonials } from '@/lib/testimonials';
+
+// TODO(owner): set the real monthly allowance per tier in user-facing units
+// (for example 'Up to 200 conversations/month'). It shows on the tier card once set.
+const TIER_USAGE: Record<string, string | undefined> = {
+  free: undefined,
+  starter: undefined,
+  professional: undefined,
+};
+
+const comparisonRows: { label: string; free: boolean; starter: boolean; professional: boolean }[] = [
+  { label: 'AI Receptionist on your website', free: true, starter: true, professional: true },
+  { label: 'Lead capture', free: true, starter: true, professional: true },
+  { label: 'Appointment request capture', free: false, starter: true, professional: true },
+  { label: 'Knowledge base', free: false, starter: true, professional: true },
+  { label: 'Priority support', free: false, starter: false, professional: true },
+];
 
 const plans = [
   {
@@ -88,14 +105,53 @@ const faqs = [
 export default function LandingPage() {
   const { setView, setChatOpen } = useAppStore();
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'WorkforceAI',
+        url: 'https://planetlion.com/',
+        logo: 'https://planetlion.com/og-image.png',
+      },
+      {
+        '@type': 'Product',
+        name: 'WorkforceAI',
+        description:
+          'AI employees for local service businesses that answer customers, capture leads and record appointment requests 24/7.',
+        brand: { '@type': 'Brand', name: 'WorkforceAI' },
+        offers: plans.map((p) => ({
+          '@type': 'Offer',
+          name: p.name,
+          price: String(p.price),
+          priceCurrency: 'USD',
+          url: 'https://planetlion.com/#pricing',
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+      />
       <Hero />
       <TrustBar />
       <HowItWorks />
       <AIEmployeesSection />
       <IndustriesSection />
       <StatsSection />
+      <TestimonialsSection />
       <PricingSection />
       <FAQSection />
       <CTASection />
@@ -109,36 +165,39 @@ export default function LandingPage() {
         <div className="absolute right-0 top-0 -z-10 h-[600px] w-[600px] rounded-full bg-teal-100/40 blur-3xl" />
         <div className="absolute left-1/4 top-1/3 -z-10 h-[400px] w-[400px] rounded-full bg-cyan-100/30 blur-3xl" />
 
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div className="animate-fade-in-up">
               <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-sm font-medium text-teal-700 ring-1 ring-inset ring-teal-200">
                 <Sparkles className="h-3.5 w-3.5" />
                 AI employees for local service businesses
               </div>
-              <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-                Your AI Employee for{' '}
-                <span className="text-teal-600">growing your business</span>
+              <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+                The AI answering service for{' '}
+                <span className="text-teal-600">plumbers, HVAC and local trades</span>
               </h1>
-              <p className="mt-5 max-w-xl text-lg text-slate-600">
+              <p className="mt-3 max-w-xl text-base text-slate-600 sm:mt-5 sm:text-lg">
                 Never miss a customer again. AI employees that answer website chats, capture
                 appointment requests, follow up with leads, and request reviews — 24 hours a day, 7 days a
-                week. Phone support can be connected when you’re ready.
+                week. Stay on the job; it covers the 9pm messages. Phone support can be connected when you’re ready.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-start">
+              <div className="mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:justify-start">
                 <button type="button" onClick={() => setView('audit')} className="btn-primary w-full text-base sm:w-auto">
                   <Sparkles className="h-5 w-5" />
                   Get Your Free AI Audit
+                </button>
+                <button type="button" onClick={() => setView('auth', 'signup')} className="btn-secondary w-full text-base sm:w-auto">
+                  Start free - no credit card
                 </button>
                 <button type="button" onClick={() => setChatOpen(true)} className="btn-secondary w-full text-base sm:w-auto">
                   See Live Demo
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
-              <div className="mt-6 flex items-center gap-4 text-sm text-slate-500">
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
                 <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-teal-600" /> Free to start</span>
                 <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-teal-600" /> No credit card</span>
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-teal-600" /> Free during testing</span>
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-teal-600" /> Cancel anytime</span>
               </div>
             </div>
 
@@ -375,12 +434,42 @@ export default function LandingPage() {
     return (
       <section className="bg-teal-700 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+          <h2 className="text-center text-2xl font-bold text-white">What a WorkforceAI week looks like</h2>
+          <p className="mt-2 text-center text-sm text-teal-100">
+            Illustrative examples of what the AI is built to do, not measured customer results.
+          </p>
+          <div className="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
                 <p className="text-4xl font-extrabold text-white sm:text-5xl">{s.value}</p>
                 <p className="mt-2 text-sm font-medium text-teal-100">{s.label}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  function TestimonialsSection() {
+    if (testimonials.length === 0) return null;
+    return (
+      <section className="py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-center text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            What owners say
+          </h2>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map((t) => (
+              <figure key={`${t.name}-${t.business}`} className="card p-6">
+                <blockquote className="text-slate-700">“{t.quote}”</blockquote>
+                <figcaption className="mt-4 flex items-center gap-3">
+                  {t.photoUrl && (
+                    <img src={t.photoUrl} alt={`${t.name} of ${t.business}`} className="h-10 w-10 rounded-full object-cover" />
+                  )}
+                  <span className="text-sm font-semibold text-slate-900">{t.name}, {t.business}</span>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
@@ -397,7 +486,8 @@ export default function LandingPage() {
               Simple, honest pricing
             </h2>
             <p className="mt-4 text-lg text-slate-600">
-              Start free, no credit card. Upgrade from your dashboard when you’re ready.
+              Start free, no credit card. Upgrade from your dashboard when you’re ready. Human answering
+              services typically start around $250/month.
             </p>
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -418,7 +508,7 @@ export default function LandingPage() {
                   <span className="text-sm font-medium text-slate-500">/mo</span>
                 </div>
                 <ul className="mt-5 space-y-2.5">
-                  {plan.features.map((f, i) => (
+                  {[...(TIER_USAGE[plan.id] ? [TIER_USAGE[plan.id] as string] : []), ...plan.features].map((f, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-600" />
                       {f}
@@ -434,6 +524,41 @@ export default function LandingPage() {
                 </button>
               </div>
             ))}
+          </div>
+          <p className="mt-6 text-center text-sm text-slate-500">
+            Billed monthly through Stripe. Cancel anytime; first-period refunds reviewed promptly.
+          </p>
+          <div className="relative mt-10 overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full min-w-[480px] text-left text-sm">
+              <caption className="sr-only">What each plan includes</caption>
+              <thead className="bg-slate-50 text-slate-900">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Included</th>
+                  <th scope="col" className="px-4 py-3 text-center font-semibold">Free</th>
+                  <th scope="col" className="px-4 py-3 text-center font-semibold">Starter</th>
+                  <th scope="col" className="px-4 py-3 text-center font-semibold">Professional</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr key={row.label} className="border-t border-slate-200">
+                    <th scope="row" className="px-4 py-3 font-medium text-slate-700">{row.label}</th>
+                    {[row.free, row.starter, row.professional].map((included, i) => (
+                      <td key={i} className="px-4 py-3 text-center">
+                        {included ? (
+                          <>
+                            <CheckCircle2 className="mx-auto h-4 w-4 text-teal-600" aria-hidden="true" />
+                            <span className="sr-only">Included</span>
+                          </>
+                        ) : (
+                          <span className="text-slate-400"><span aria-hidden="true">—</span><span className="sr-only">Not included</span></span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -460,6 +585,16 @@ export default function LandingPage() {
               </details>
             ))}
           </div>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Comparing options?{' '}
+            <button type="button" onClick={() => setView('vs-rosie')} className="inline-block min-h-11 px-1 font-medium text-teal-600 hover:text-teal-700">
+              WorkforceAI vs Rosie
+            </button>
+            {' · '}
+            <button type="button" onClick={() => setView('vs-answering-service')} className="inline-block min-h-11 px-1 font-medium text-teal-600 hover:text-teal-700">
+              WorkforceAI vs a human answering service
+            </button>
+          </p>
         </div>
       </section>
     );
@@ -492,6 +627,7 @@ export default function LandingPage() {
               <div className="mt-6 flex flex-col items-center justify-center gap-3 text-sm text-slate-400 sm:flex-row sm:gap-6">
                 <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4" /> No credit card</span>
                 <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" /> 2-minute setup</span>
+                <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4" /> Billed through Stripe. Cancel anytime.</span>
               </div>
             </div>
           </div>
