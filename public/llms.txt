@@ -4,8 +4,8 @@
 
 ## Pricing (USD, billed monthly)
 - Free: $0/mo. AI Receptionist on your website, lead capture and a basic dashboard.
-- Starter: $49/mo. For solo owners getting started. AI receptionist chat widget, lead and appointment capture, knowledge base.
-- Professional: $149/mo. For growing teams with more demand. Everything in Starter, higher usage and priority support.
+- Starter: $49/mo. For solo owners getting started. AI receptionist chat widget, lead and appointment capture, knowledge base, 500 conversations per month.
+- Professional: $149/mo. For growing teams with more demand. Everything in Starter, 1,000 conversations per month and priority support.
 
 ## Pages
 - [Home](https://planetlion.com/): product overview, pricing and FAQ
