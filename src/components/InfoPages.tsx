@@ -294,23 +294,42 @@ const pages: Record<InfoView, { title: string; showUpdated: boolean; body: () =>
   contact: { title: 'Contact us', showUpdated: false, body: ContactPage },
 };
 
+const relatedPages: Record<InfoView, InfoView[]> = {
+  about: ['contact', 'privacy', 'terms', 'refund'],
+  contact: ['about', 'privacy', 'terms', 'refund'],
+  privacy: ['about', 'contact', 'terms', 'refund'],
+  terms: ['about', 'contact', 'privacy', 'refund'],
+  refund: ['about', 'contact', 'privacy', 'terms'],
+};
+
 export default function InfoPages({ view }: { view: InfoView }) {
   const page = pages[view];
   const Body = page.body;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-      <PublicLink
-        view="home"
-        className="text-sm font-medium text-teal-600 hover:text-teal-700"
-      >
-        ← Back to home
-      </PublicLink>
+      <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
+        <PublicLink view="home" className="font-medium text-teal-600 hover:text-teal-700">Home</PublicLink>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">{page.title}</span>
+      </nav>
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">{page.title}</h1>
       {page.showUpdated && <p className="mt-2 text-sm text-slate-500">Last updated: {LAST_UPDATED}</p>}
       <div className="mt-6">
         <Body />
       </div>
+      <aside aria-label="Related" className="mt-10 border-t border-slate-200 pt-6">
+        <h2 className="text-xl font-semibold text-slate-900">Related</h2>
+        <ul className="mt-3 space-y-2">
+          {relatedPages[view].map((related) => (
+            <li key={related}>
+              <PublicLink view={related} className="font-medium text-teal-600 hover:text-teal-700">
+                {pages[related].title}
+              </PublicLink>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </div>
   );
 }

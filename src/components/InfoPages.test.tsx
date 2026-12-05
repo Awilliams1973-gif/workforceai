@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import InfoPages from '@/components/InfoPages';
 import PublicFooter from '@/components/PublicFooter';
 import { useAppStore, viewFromPath } from '@/lib/store';
@@ -80,5 +80,21 @@ describe('info pages', () => {
     rerender(<InfoPages view="contact" />);
     expect(screen.getByRole('heading', { level: 1, name: 'Contact us' })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'altwanwilliams22@gmail.com' }).length).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ['about', '/about', ['/contact', '/privacy', '/terms', '/refund']],
+    ['contact', '/contact', ['/about', '/privacy', '/terms', '/refund']],
+    ['privacy', '/privacy', ['/about', '/contact', '/terms', '/refund']],
+    ['terms', '/terms', ['/about', '/contact', '/privacy', '/refund']],
+    ['refund', '/refund', ['/about', '/contact', '/privacy', '/terms']],
+  ] as const)('links %s to the other company information pages', (view, ownPath, expected) => {
+    render(<InfoPages view={view} />);
+    const links = within(screen.getByRole('complementary', { name: 'Related' })).getAllByRole('link');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(expected);
+    expect(links.every((link) => link.getAttribute('href') !== ownPath)).toBe(true);
+    const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
+    expect(within(breadcrumb).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(breadcrumb.querySelector('[aria-current="page"]')).toHaveTextContent(screen.getByRole('heading', { level: 1 }).textContent ?? '');
   });
 });

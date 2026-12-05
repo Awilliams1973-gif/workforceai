@@ -10,7 +10,7 @@ test('landing page renders the primary marketing sections', async ({ page }) => 
 
 test('About footer link opens the company overview', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'About', exact: true }).click();
+  await page.locator('footer').getByRole('link', { name: 'About', exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { name: 'About WorkforceAI' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Built for the realities of service work' })).toBeVisible();
@@ -23,8 +23,18 @@ test('public navigation updates contact metadata', async ({ page }) => {
   await contact.click();
   await expect(page).toHaveTitle('Contact WorkforceAI | Support and Product Questions');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://planetlion.com/contact');
-  await page.getByRole('link', { name: /back to home/i }).click();
+  await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Home' }).click();
   await expect(page).toHaveTitle('AI Answering Service for Local Trades | WorkforceAI');
+});
+
+test('company hub is available from the mobile navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Toggle menu' }).click();
+  await page.locator('header').getByRole('link', { name: 'About', exact: true }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole('complementary', { name: 'Related' }).getByRole('link', { name: 'Contact us' })).toHaveAttribute('href', '/contact');
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByText('About WorkforceAI')).toHaveAttribute('aria-current', 'page');
 });
 
 test('unknown paths show the 404 page', async ({ page }) => {
