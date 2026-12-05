@@ -10,6 +10,9 @@
 ## Pages
 - [Home](https://planetlion.com/): product overview, pricing and FAQ
 - [About](https://planetlion.com/about)
+- [WorkforceAI vs Rosie](https://planetlion.com/vs/rosie)
+- [WorkforceAI vs a human answering service](https://planetlion.com/vs/answering-service)
+- [Changelog](https://planetlion.com/changelog)
 - [Refund policy](https://planetlion.com/refund)
 - [Privacy policy](https://planetlion.com/privacy)
 - [Terms of service](https://planetlion.com/terms)

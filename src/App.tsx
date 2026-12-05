@@ -22,6 +22,7 @@ import AuditLeadsPage from '@/components/AuditLeadsPage';
 import ChatWidget from '@/components/ChatWidget';
 import NotFoundPage from '@/components/NotFoundPage';
 import InfoPages from '@/components/InfoPages';
+import ContentPages from '@/components/ContentPages';
 import {
   LeadsErrorBoundary,
   AppointmentsErrorBoundary,
@@ -47,7 +48,7 @@ const dashboardViews = [
   'audit-leads',
 ];
 
-const publicPaths = new Set(['/', '/index.html', '/about', '/privacy', '/terms', '/refund', '/contact']);
+const publicPaths = new Set(['/', '/index.html', '/about', '/privacy', '/terms', '/refund', '/contact', '/vs/rosie', '/vs/answering-service', '/changelog']);
 
 function App({ initialPath = '/' }: { initialPath?: string }) {
   const appState = useAppStore();
@@ -284,7 +285,7 @@ function App({ initialPath = '/' }: { initialPath?: string }) {
   }
 
   const pathname = typeof window === 'undefined' ? initialPath : window.location.pathname;
-  const knownPaths = new Set(['', '/', '/index.html', '/dashboard', '/about', '/privacy', '/terms', '/refund', '/contact']);
+  const knownPaths = new Set(['', '/', '/index.html', '/dashboard', '/about', '/privacy', '/terms',   '/refund', '/contact', '/vs/rosie', '/vs/answering-service', '/changelog']);
   const hasKnownPath = knownPaths.has(pathname.replace(/(.)\/+$/, '$1'));
 
   if (!hasKnownPath) {
@@ -409,6 +410,8 @@ function App({ initialPath = '/' }: { initialPath?: string }) {
           <AuditPage />
         ) : view === 'about' || view === 'privacy' || view === 'terms' || view === 'refund' || view === 'contact' ? (
           <InfoPages view={view} />
+        ) : view === 'vs-rosie' || view === 'vs-answering-service' || view === 'changelog' ? (
+          <ContentPages view={view} />
         ) : (
           <LandingPage />
         )}

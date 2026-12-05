@@ -37,6 +37,9 @@ export default function PublicFooter() {
             <ul className="mt-3 space-y-2 text-sm">
               <li><button type="button" onClick={() => setView('audit')} className="text-slate-400 hover:text-white">Free AI Audit</button></li>
               <li><button type="button" onClick={() => setView('auth')} className="text-slate-400 hover:text-white">Live Demo</button></li>
+              <li><PublicLink view="vs-rosie" className="text-slate-400 hover:text-white">WorkforceAI vs Rosie</PublicLink></li>
+              <li><PublicLink view="vs-answering-service" className="text-slate-400 hover:text-white">WorkforceAI vs a human answering service</PublicLink></li>
+              <li><PublicLink view="changelog" className="text-slate-400 hover:text-white">Changelog</PublicLink></li>
             </ul>
           </div>
 

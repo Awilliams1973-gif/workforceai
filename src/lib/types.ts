@@ -19,7 +19,10 @@ export type View =
   | 'privacy'
   | 'terms'
   | 'refund'
-  | 'contact';
+  | 'contact'
+  | 'vs-rosie'
+  | 'vs-answering-service'
+  | 'changelog';
 
 export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'won' | 'lost';
 

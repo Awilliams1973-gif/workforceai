@@ -19,6 +19,9 @@ export const infoViewPaths: Partial<Record<View, string>> = {
   terms: '/terms',
   refund: '/refund',
   contact: '/contact',
+  'vs-rosie': '/vs/rosie',
+  'vs-answering-service': '/vs/answering-service',
+  changelog: '/changelog',
 };
 
 export const viewFromPath = (pathname: string): View => {

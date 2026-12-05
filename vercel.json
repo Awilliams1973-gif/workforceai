@@ -48,6 +48,9 @@
     { "source": "/terms", "destination": "/terms/index.html" },
     { "source": "/refund", "destination": "/refund/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/vs/rosie", "destination": "/vs/rosie/index.html" },
+    { "source": "/vs/answering-service", "destination": "/vs/answering-service/index.html" },
+    { "source": "/changelog", "destination": "/changelog/index.html" },
     { "source": "/dashboard", "destination": "/" },
     { "source": "/dashboard/", "destination": "/" }
   ]
