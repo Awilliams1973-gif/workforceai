@@ -11,3 +11,7 @@ verify_jwt = false
 
 [functions.stripe-webhook]
 verify_jwt = false
+
+[functions.stripe-portal]
+# Validates the caller with auth.getUser(), like stripe-checkout.
+verify_jwt = false

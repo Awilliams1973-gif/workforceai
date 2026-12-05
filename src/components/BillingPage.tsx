@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { PLANS, startCheckout, type PlanId } from '@/lib/stripe';
+import { PLANS, startCheckout, openBillingPortal, type PlanId } from '@/lib/stripe';
 import { Check } from 'lucide-react';
 
 type Subscription = {
@@ -13,6 +13,7 @@ export default function BillingPage() {
   const [sub, setSub] = useState<Subscription | null>(null);
   const [loading, setLoading] = useState(true);
   const [pending, setPending] = useState<PlanId | null>(null);
+  const [managing, setManaging] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -40,6 +41,17 @@ export default function BillingPage() {
     }
   };
 
+  const manage = async () => {
+    setError(null);
+    setManaging(true);
+    try {
+      await openBillingPortal();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not open billing management.');
+      setManaging(false);
+    }
+  };
+
   if (loading) return <p className="text-sm text-slate-500">Loading billing…</p>;
 
   return (
@@ -59,8 +71,17 @@ export default function BillingPage() {
         <div className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900">
           Current plan: <strong className="capitalize">{sub.plan_name}</strong> ({sub.status.replace('_', ' ')})
           {sub.current_period_end && <> · renews {new Date(sub.current_period_end).toLocaleDateString()}</>}
-          {sub.status === 'past_due' && <> · payment failed, please contact support to update your card.</>}
-          <p className="mt-1 text-xs text-teal-800">To change or cancel your plan, contact support.</p>
+          {sub.status === 'past_due' && <> · payment failed, update your card below.</>}
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <button
+              onClick={manage}
+              disabled={managing}
+              className="rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {managing ? 'Opening…' : 'Manage plan'}
+            </button>
+            <span className="text-xs text-teal-800">Change plan, update your card, or cancel.</span>
+          </div>
         </div>
       )}
 
