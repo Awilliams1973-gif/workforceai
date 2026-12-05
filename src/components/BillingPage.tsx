@@ -64,24 +64,28 @@ export default function BillingPage() {
         </div>
       )}
 
-      {!sub && (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
-          Current plan: <strong>Free</strong> · $0/month
-          <ul className="mt-2 space-y-1 text-slate-600">
-            <li className="flex items-start gap-2">
-              <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-600" />
-              AI Receptionist on your website
-            </li>
-            <li className="flex items-start gap-2">
-              <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-600" />
-              Lead capture &amp; basic dashboard
-            </li>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
+          <h2 className="text-lg font-semibold text-slate-900">Free</h2>
+          <p className="mt-1 text-3xl font-bold text-slate-900">
+            $0
+            <span className="text-sm font-normal text-slate-500">/month</span>
+          </p>
+          <ul className="mt-4 flex-1 space-y-2 text-sm text-slate-600">
+            {['AI Receptionist on your website', 'Lead capture & basic dashboard'].map((f) => (
+              <li key={f} className="flex items-start gap-2">
+                <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-600" />
+                {f}
+              </li>
+            ))}
           </ul>
-          <p className="mt-2 text-xs text-slate-500">Subscribe below to upgrade. You can cancel anytime.</p>
+          <button
+            disabled
+            className="mt-6 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {sub ? 'Free plan' : 'Current plan'}
+          </button>
         </div>
-      )}
-
-      <div className="grid gap-4 sm:grid-cols-2">
         {PLANS.map((plan) => {
           const isCurrent = sub?.plan_name === plan.id;
           return (
