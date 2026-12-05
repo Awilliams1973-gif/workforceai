@@ -7,45 +7,6 @@ import { renderToString } from 'react-dom/server';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const outputRoot = path.join(projectRoot, 'dist');
-const publicRoutes = [
-  {
-    path: '/',
-    output: 'index.html',
-    title: 'WorkforceAI — AI Employees for Local Service Businesses',
-    description: 'WorkforceAI helps plumbing, HVAC, electrical, roofing, and contracting businesses answer customers, capture leads, and record appointment requests 24/7.',
-  },
-  {
-    path: '/about',
-    output: 'about/index.html',
-    title: 'About WorkforceAI',
-    description: 'Learn how WorkforceAI helps local service businesses respond to customers, capture leads, and manage appointment requests.',
-  },
-  {
-    path: '/privacy',
-    output: 'privacy/index.html',
-    title: 'Privacy Policy — WorkforceAI',
-    description: 'Read how WorkforceAI handles and protects information.',
-  },
-  {
-    path: '/terms',
-    output: 'terms/index.html',
-    title: 'Terms of Service — WorkforceAI',
-    description: 'Review the terms for using WorkforceAI.',
-  },
-  {
-    path: '/refund',
-    output: 'refund/index.html',
-    title: 'Refund Policy — WorkforceAI',
-    description: 'Review the WorkforceAI refund policy.',
-  },
-  {
-    path: '/contact',
-    output: 'contact/index.html',
-    title: 'Contact WorkforceAI',
-    description: 'Contact the WorkforceAI team for help, questions, or a product demo.',
-  },
-];
-
 function replaceMeta(html, expression, replacement) {
   if (!expression.test(html)) {
     throw new Error(`Could not find expected metadata pattern: ${expression}`);
@@ -62,9 +23,10 @@ const server = await createServer({
 });
 
 try {
-  const [{ default: App }, { useAppStore, viewFromPath }] = await Promise.all([
+  const [{ default: App }, { useAppStore, viewFromPath }, { publicRoutes }] = await Promise.all([
     server.ssrLoadModule('/src/App.tsx'),
     server.ssrLoadModule('/src/lib/store.ts'),
+    server.ssrLoadModule('/src/lib/publicRoutes.ts'),
   ]);
 
   for (const route of publicRoutes) {
@@ -91,6 +53,12 @@ try {
     await mkdir(path.dirname(outputPath), { recursive: true });
     await writeFile(outputPath, html);
   }
+
+  const urls = publicRoutes.map((route) => {
+    const loc = `https://planetlion.com${route.path}`;
+    return `  <url>\n    <loc>${loc}</loc>${route.lastmod ? `\n    <lastmod>${route.lastmod}</lastmod>` : ''}\n  </url>`;
+  });
+  await writeFile(path.join(outputRoot, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 } finally {
   await server.close();
 }

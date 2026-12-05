@@ -1,12 +1,22 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Analytics } from '@vercel/analytics/react';
+import { analytics } from '@heycatch/sdk';
 import * as Sentry from '@sentry/react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { redactPII } from './lib/sentry-redaction';
 import { infoViewPaths } from './lib/store';
 import App from './App.tsx';
 import './index.css';
+
+analytics.init({
+  projectKey: 'hck_pk_-7hmza6Z-I1thxLPy_BaarVgSY-y8-n_',
+  install: {
+    framework: 'vite-react',
+    frameworkVersion: '18',
+    agent: 'other',
+  },
+});
 
 // Initialize Sentry if DSN is provided
 if (import.meta.env.VITE_SENTRY_DSN) {

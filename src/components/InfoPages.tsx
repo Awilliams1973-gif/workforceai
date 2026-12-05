@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { Mail } from 'lucide-react';
-import { useAppStore } from '@/lib/store';
+import PublicLink from '@/components/PublicLink';
 import type { View } from '@/lib/types';
 
 const CONTACT_EMAIL = 'altwanwilliams22@gmail.com';
-const LAST_UPDATED = 'October 25, 2026';
+const LAST_UPDATED = 'December 2, 2026';
 
 type InfoView = Extract<View, 'about' | 'privacy' | 'terms' | 'refund' | 'contact'>;
 
@@ -90,7 +90,7 @@ function PrivacyPolicy() {
             'Business data you or your AI employees collect: leads, appointment requests, knowledge-base content, and settings.',
             'Chat and conversation content: messages that visitors send to the chat widget and the AI replies.',
             'Free AI audit submissions: the business details and contact information you submit.',
-            'Technical data: error reports and basic diagnostics used to keep the service reliable.',
+            'Technical data: error reports, basic diagnostics, and website usage events used to operate and improve the service.',
           ]}
         />
       </Section>
@@ -113,6 +113,8 @@ function PrivacyPolicy() {
             'Vercel: website hosting.',
             'OpenAI: generates AI replies. Chat messages are sent to OpenAI to produce a response.',
             'Cloudflare Turnstile: bot protection on public forms and chat.',
+            'Vercel Analytics: aggregated website usage measurement.',
+            'HeyCatch: website and application usage measurement.',
             'Resend: delivery of account emails.',
             'Sentry: error monitoring.',
           ]}
@@ -263,7 +265,7 @@ function ContactPage() {
   return (
     <>
       <p className="text-slate-600">
-        Questions about WorkforceAI, your account, or your data? We read every message.
+        WorkforceAI is an AI answering service for local service businesses. Contact us with questions about the product, your account, or your data.
       </p>
       <div className="mt-8 flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6">
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600 text-white">
@@ -293,19 +295,17 @@ const pages: Record<InfoView, { title: string; showUpdated: boolean; body: () =>
 };
 
 export default function InfoPages({ view }: { view: InfoView }) {
-  const { setView } = useAppStore();
   const page = pages[view];
   const Body = page.body;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-      <button
-        type="button"
-        onClick={() => setView('home')}
+      <PublicLink
+        view="home"
         className="text-sm font-medium text-teal-600 hover:text-teal-700"
       >
         ← Back to home
-      </button>
+      </PublicLink>
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">{page.title}</h1>
       {page.showUpdated && <p className="mt-2 text-sm text-slate-500">Last updated: {LAST_UPDATED}</p>}
       <div className="mt-6">

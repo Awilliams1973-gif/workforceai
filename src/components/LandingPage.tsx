@@ -117,8 +117,8 @@ export default function LandingPage() {
                 AI employees for local service businesses
               </div>
               <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-                Your AI Employee for{' '}
-                <span className="text-teal-600">growing your business</span>
+                The AI answering service for{' '}
+                <span className="text-teal-600">plumbers, HVAC and local trades</span>
               </h1>
               <p className="mt-5 max-w-xl text-lg text-slate-600">
                 Never miss a customer again. AI employees that answer calls and chats, capture

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('landing page renders the primary marketing sections', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Your AI Employee for growing your business' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The AI answering service for plumbers, HVAC and local trades' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How it works', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Meet your AI employees', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Frequently asked questions', exact: true })).toBeVisible();
@@ -10,10 +10,21 @@ test('landing page renders the primary marketing sections', async ({ page }) => 
 
 test('About footer link opens the company overview', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'About', exact: true }).click();
+  await page.getByRole('link', { name: 'About', exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { name: 'About WorkforceAI' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Built for the realities of service work' })).toBeVisible();
+});
+
+test('public navigation updates contact metadata', async ({ page }) => {
+  await page.goto('/');
+  const contact = page.getByRole('link', { name: 'Contact', exact: true });
+  await expect(contact).toHaveAttribute('href', '/contact');
+  await contact.click();
+  await expect(page).toHaveTitle('Contact WorkforceAI | Support and Product Questions');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://planetlion.com/contact');
+  await page.getByRole('link', { name: /back to home/i }).click();
+  await expect(page).toHaveTitle('AI Answering Service for Local Trades | WorkforceAI');
 });
 
 test('unknown paths show the 404 page', async ({ page }) => {
@@ -41,5 +52,5 @@ test('public navigation returns home from audit page', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /free ai audit/i }).first().click();
   await page.getByRole('button', { name: /workforceai/i }).first().click();
-  await expect(page.getByRole('heading', { name: 'Your AI Employee for growing your business' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The AI answering service for plumbers, HVAC and local trades' })).toBeVisible();
 });
