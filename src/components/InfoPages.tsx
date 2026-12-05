@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Mail } from 'lucide-react';
-import { useAppStore } from '@/lib/store';
 import type { View } from '@/lib/types';
 import { FOUNDER } from '@/lib/founder';
+import PublicLink from '@/components/PublicLink';
 
 const CONTACT_EMAIL = 'altwanwilliams22@gmail.com';
 const LAST_UPDATED = 'December 2, 2026';
@@ -290,7 +290,7 @@ function ContactPage() {
   return (
     <>
       <p className="text-slate-600">
-        Questions about WorkforceAI, your account, or your data? We read every message.
+        WorkforceAI is an AI answering service for local service businesses. Contact us with questions about the product, your account, or your data.
       </p>
       <div className="mt-8 flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6">
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600 text-white">
@@ -319,25 +319,42 @@ const pages: Record<InfoView, { title: string; showUpdated: boolean; body: () =>
   contact: { title: 'Contact us', showUpdated: false, body: ContactPage },
 };
 
+const relatedPages: Record<InfoView, InfoView[]> = {
+  about: ['contact', 'privacy', 'terms', 'refund'],
+  contact: ['about', 'privacy', 'terms', 'refund'],
+  privacy: ['about', 'contact', 'terms', 'refund'],
+  terms: ['about', 'contact', 'privacy', 'refund'],
+  refund: ['about', 'contact', 'privacy', 'terms'],
+};
+
 export default function InfoPages({ view }: { view: InfoView }) {
-  const { setView } = useAppStore();
   const page = pages[view];
   const Body = page.body;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-      <button
-        type="button"
-        onClick={() => setView('home')}
-        className="text-sm font-medium text-teal-600 hover:text-teal-700"
-      >
-        ← Back to home
-      </button>
+      <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
+        <PublicLink view="home" className="font-medium text-teal-600 hover:text-teal-700">Home</PublicLink>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">{page.title}</span>
+      </nav>
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">{page.title}</h1>
       {page.showUpdated && <p className="mt-2 text-sm text-slate-500">Last updated: {LAST_UPDATED}</p>}
       <div className="mt-6">
         <Body />
       </div>
+      <aside aria-label="Related" className="mt-10 border-t border-slate-200 pt-6">
+        <h2 className="text-xl font-semibold text-slate-900">Related</h2>
+        <ul className="mt-3 space-y-2">
+          {relatedPages[view].map((related) => (
+            <li key={related}>
+              <PublicLink view={related} className="font-medium text-teal-600 hover:text-teal-700">
+                {pages[related].title}
+              </PublicLink>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </div>
   );
 }

@@ -18,4 +18,13 @@ describe('PublicNav', () => {
     expect(useAppStore.getState().view).toBe('auth');
     expect(useAppStore.getState().authMode).toBe('signin');
   });
+
+  it('links to the company information hub', () => {
+    render(<PublicNav />);
+    const about = screen.getByRole('link', { name: 'About' });
+    expect(about).toHaveAttribute('href', '/about');
+    fireEvent.click(about);
+    expect(useAppStore.getState().view).toBe('about');
+    expect(window.location.pathname).toBe('/about');
+  });
 });

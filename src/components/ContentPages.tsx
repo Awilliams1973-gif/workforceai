@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useAppStore } from '@/lib/store';
 import type { View } from '@/lib/types';
+import PublicLink from '@/components/PublicLink';
 
 type ContentView = Extract<View, 'vs-rosie' | 'vs-answering-service' | 'changelog'>;
 
@@ -67,8 +68,8 @@ function VsRosie() {
   return (
     <>
       <p className="text-lg leading-relaxed text-slate-700">
-        Rosie and WorkforceAI both aim to make sure a small local business never misses a customer, and both start at
-        $49 a month. The differences are what you pay for and where the AI answers.
+        Rosie and WorkforceAI both help small local businesses respond to customers. WorkforceAI has a free plan;
+        paid plans for both start at $49 a month. The differences are what you pay for and where the AI answers.
       </p>
       <Section title="Side by side">
         <CompareTable
@@ -78,10 +79,12 @@ function VsRosie() {
             ['How usage is priced', 'Flat monthly plans: $0, $49, $149', 'Plans include a set number of minutes (for example 250 minutes on the $49 plan)'],
             ['Free plan', 'Yes, no credit card', 'Free trial'],
             ['Annual billing', 'Monthly only today', 'Annual billing with two months free'],
-            ['Where it answers', 'Your website chat first; phone can be connected when you’re ready', 'Phone calls'],
+            ['Where it answers', 'Your website chat first; phone can be connected when you’re ready', 'Phone calls and website chat'],
           ]}
         />
-        <p className="text-sm text-slate-500">Rosie details are from its public pricing page and may have changed; check heyrosie.com before you decide.</p>
+        <p className="text-sm text-slate-500">
+          Rosie details are from its <a href="https://heyrosie.com/pricing" className="underline">public pricing page</a> and may have changed; check before you decide.
+        </p>
       </Section>
       <Section title="Pick WorkforceAI if">
         <ul className="list-disc space-y-1.5 pl-5">
@@ -140,11 +143,6 @@ function VsAnsweringService() {
 // Entries are drawn from the project's shipped history, newest first.
 const changelog: { date: string; title: string; detail: string }[] = [
   {
-    date: 'November 27, 2026',
-    title: 'Customer inquiry capture for your own website',
-    detail: 'Owners can embed a capture-only inquiry form on their site; inquiries land in the leads list.',
-  },
-  {
     date: 'November 10, 2026',
     title: 'Plans & Billing in the dashboard',
     detail: 'Subscribe to Starter or Professional from your dashboard. /pricing now opens the pricing section.',
@@ -185,23 +183,31 @@ const pages: Record<ContentView, { title: string; body: () => ReactNode }> = {
 };
 
 export default function ContentPages({ view }: { view: ContentView }) {
-  const { setView } = useAppStore();
   const page = pages[view];
   const Body = page.body;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-      <button
-        type="button"
-        onClick={() => setView('home')}
-        className="text-sm font-medium text-teal-600 hover:text-teal-700"
-      >
-        ← Back to home
-      </button>
+      <nav aria-label="Breadcrumb" className="text-sm">
+        <PublicLink view="home" className="font-medium text-teal-600 hover:text-teal-700">Home</PublicLink>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">{page.title}</span>
+      </nav>
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">{page.title}</h1>
       <div className="mt-6">
         <Body />
       </div>
+      {view !== 'changelog' && (
+        <Section title="Related pages">
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li><PublicLink view={view === 'vs-rosie' ? 'vs-answering-service' : 'vs-rosie'} className="text-teal-600 hover:text-teal-700">
+              {view === 'vs-rosie' ? 'WorkforceAI vs a human answering service' : 'WorkforceAI vs Rosie'}
+            </PublicLink></li>
+            <li><PublicLink view="about" className="text-teal-600 hover:text-teal-700">About WorkforceAI</PublicLink></li>
+            <li><PublicLink view="contact" className="text-teal-600 hover:text-teal-700">Contact WorkforceAI</PublicLink></li>
+          </ul>
+        </Section>
+      )}
     </div>
   );
 }

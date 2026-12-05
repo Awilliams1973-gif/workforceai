@@ -1,6 +1,7 @@
 import { Headset, Facebook, Linkedin } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { FOUNDER } from '@/lib/founder';
+import PublicLink from '@/components/PublicLink';
 
 export default function PublicFooter() {
   const { setView, setChatOpen } = useAppStore();
@@ -25,7 +26,7 @@ export default function PublicFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WorkforceAI on Facebook"
-                className="text-slate-400 transition-colors hover:text-teal-400"
+                className="inline-flex min-h-11 min-w-11 items-center text-slate-400 transition-colors hover:text-teal-400"
               >
                 <Facebook className="h-5 w-5" />
               </a>
@@ -35,7 +36,7 @@ export default function PublicFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${FOUNDER.name} on LinkedIn`}
-                  className="text-slate-400 transition-colors hover:text-teal-400"
+                  className="inline-flex min-h-11 min-w-11 items-center text-slate-400 transition-colors hover:text-teal-400"
                 >
                   <Linkedin className="h-5 w-5" />
                 </a>
@@ -46,28 +47,28 @@ export default function PublicFooter() {
           <div>
             <h4 className="text-sm font-semibold text-white">Product</h4>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><button type="button" onClick={() => setView('audit')} className="text-slate-400 hover:text-white">Free AI Audit</button></li>
-              <li><button type="button" onClick={() => setChatOpen(true)} className="text-slate-400 hover:text-white">Live Demo</button></li>
-              <li><button type="button" onClick={() => setView('vs-rosie')} className="text-slate-400 hover:text-white">WorkforceAI vs Rosie</button></li>
-              <li><button type="button" onClick={() => setView('vs-answering-service')} className="text-slate-400 hover:text-white">vs a human answering service</button></li>
-              <li><button type="button" onClick={() => setView('changelog')} className="text-slate-400 hover:text-white">Changelog</button></li>
+              <li><button type="button" onClick={() => setView('audit')} className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">Free AI Audit</button></li>
+              <li><button type="button" onClick={() => setChatOpen(true)} className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">Live Demo</button></li>
+              <li><PublicLink view="vs-rosie" className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">WorkforceAI vs Rosie</PublicLink></li>
+              <li><PublicLink view="vs-answering-service" className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">WorkforceAI vs a human answering service</PublicLink></li>
+              <li><PublicLink view="changelog" className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">Changelog</PublicLink></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-sm font-semibold text-white">Company</h4>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><button type="button" onClick={() => setView('about')} className="text-slate-400 hover:text-white">About</button></li>
-              <li><button type="button" onClick={() => setView('contact')} className="text-slate-400 hover:text-white">Contact</button></li>
+              <li><PublicLink view="about" className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">About</PublicLink></li>
+              <li><PublicLink view="contact" className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">Contact</PublicLink></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-sm font-semibold text-white">Legal</h4>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><button type="button" onClick={() => setView('privacy')} className="text-slate-400 hover:text-white">Privacy Policy</button></li>
-              <li><button type="button" onClick={() => setView('terms')} className="text-slate-400 hover:text-white">Terms of Service</button></li>
-              <li><button type="button" onClick={() => setView('refund')} className="text-slate-400 hover:text-white">Refund Policy</button></li>
+              <li><PublicLink view="privacy" className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">Privacy Policy</PublicLink></li>
+              <li><PublicLink view="terms" className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">Terms of Service</PublicLink></li>
+              <li><PublicLink view="refund" className="inline-flex min-h-11 min-w-11 items-center text-slate-400 hover:text-white">Refund Policy</PublicLink></li>
             </ul>
           </div>
         </div>

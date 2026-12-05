@@ -44,6 +44,16 @@ test.describe('authenticated dashboard smoke tests', () => {
     await expect(page.getByRole('heading', { name: 'AI Receptionist', exact: true })).toBeVisible();
   });
 
+  test('displays billing plans without starting checkout', async ({ page }) => {
+    await page.getByRole('button', { name: 'Plans & Billing', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Plans & Billing', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Starter', exact: true })).toBeVisible();
+    await expect(page.getByText('$49/month', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Professional', exact: true })).toBeVisible();
+    await expect(page.getByText('$149/month', { exact: true })).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+  });
+
   test('creates, updates, and removes a synthetic lead', async ({ page }) => {
     test.setTimeout(60_000);
     test.skip(!allowStagingWrites, 'Set E2E_ALLOW_STAGING_WRITES=true to enable staging-only record changes.');

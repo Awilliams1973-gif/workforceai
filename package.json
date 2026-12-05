@@ -15,6 +15,7 @@
     "test:coverage": "vitest --coverage"
   },
   "dependencies": {
+    "@heycatch/sdk": "^0.8.5",
     "@sentry/react": "^7.99.0",
     "@supabase/supabase-js": "^2.118.0",
     "@vercel/analytics": "^2.0.1",

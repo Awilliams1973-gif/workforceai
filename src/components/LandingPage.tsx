@@ -2,6 +2,7 @@
 import { demoEmployees } from '@/lib/demo-data';
 import { PLANS } from '@/lib/stripe';
 import { testimonials } from '@/lib/testimonials';
+import PublicLink from '@/components/PublicLink';
 
 // TODO(owner): set the real monthly allowance per tier in user-facing units
 // (for example 'Up to 200 conversations/month'). It shows on the tier card once set.
@@ -11,12 +12,12 @@ const TIER_USAGE: Record<string, string | undefined> = {
   professional: undefined,
 };
 
-const comparisonRows: { label: string; free: boolean; starter: boolean; professional: boolean }[] = [
+const comparisonRows: { label: string; free: boolean | null; starter: boolean | null; professional: boolean | null }[] = [
   { label: 'AI Receptionist on your website', free: true, starter: true, professional: true },
   { label: 'Lead capture', free: true, starter: true, professional: true },
-  { label: 'Appointment request capture', free: false, starter: true, professional: true },
-  { label: 'Knowledge base', free: false, starter: true, professional: true },
-  { label: 'Priority support', free: false, starter: false, professional: true },
+  { label: 'Appointment request capture', free: null, starter: true, professional: true },
+  { label: 'Knowledge base', free: null, starter: true, professional: true },
+  { label: 'Priority support', free: null, starter: null, professional: true },
 ];
 
 const plans = [
@@ -108,12 +109,6 @@ export default function LandingPage() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        name: 'WorkforceAI',
-        url: 'https://planetlion.com/',
-        logo: 'https://planetlion.com/og-image.png',
-      },
       {
         '@type': 'Product',
         name: 'WorkforceAI',
@@ -550,8 +545,10 @@ export default function LandingPage() {
                             <CheckCircle2 className="mx-auto h-4 w-4 text-teal-600" aria-hidden="true" />
                             <span className="sr-only">Included</span>
                           </>
-                        ) : (
+                        ) : included === false ? (
                           <span className="text-slate-400"><span aria-hidden="true">—</span><span className="sr-only">Not included</span></span>
+                        ) : (
+                          <span className="text-slate-500">Not specified</span>
                         )}
                       </td>
                     ))}
@@ -577,7 +574,7 @@ export default function LandingPage() {
           <div className="mt-10 space-y-3">
             {faqs.map((faq, i) => (
               <details key={i} className="card group p-5">
-                <summary className="flex cursor-pointer items-center justify-between text-base font-semibold text-slate-900">
+                <summary className="flex min-h-11 cursor-pointer items-center justify-between text-base font-semibold text-slate-900">
                   {faq.q}
                   <ChevronDown className="h-5 w-5 text-slate-400 transition-transform group-open:rotate-180" />
                 </summary>
@@ -587,13 +584,13 @@ export default function LandingPage() {
           </div>
           <p className="mt-6 text-center text-sm text-slate-600">
             Comparing options?{' '}
-            <button type="button" onClick={() => setView('vs-rosie')} className="inline-block min-h-11 px-1 font-medium text-teal-600 hover:text-teal-700">
+            <PublicLink view="vs-rosie" className="inline-block min-h-11 px-1 font-medium text-teal-600 hover:text-teal-700">
               WorkforceAI vs Rosie
-            </button>
+            </PublicLink>
             {' · '}
-            <button type="button" onClick={() => setView('vs-answering-service')} className="inline-block min-h-11 px-1 font-medium text-teal-600 hover:text-teal-700">
+            <PublicLink view="vs-answering-service" className="inline-block min-h-11 px-1 font-medium text-teal-600 hover:text-teal-700">
               WorkforceAI vs a human answering service
-            </button>
+            </PublicLink>
           </p>
         </div>
       </section>

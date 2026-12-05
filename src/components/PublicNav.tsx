@@ -1,5 +1,6 @@
 ﻿import { useAppStore } from '@/lib/store';
 import { Headset, Menu, X, Sparkles } from 'lucide-react';
+import PublicLink from '@/components/PublicLink';
 
 export default function PublicNav() {
   const { view, setView, user, isAdmin } = useAppStore();
@@ -33,7 +34,7 @@ export default function PublicNav() {
           </span>
         </button>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <button
               key={link.target}
@@ -43,9 +44,12 @@ export default function PublicNav() {
               {link.label}
             </button>
           ))}
+          <PublicLink view="about" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+            About
+          </PublicLink>
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           {user ? (
             <>
               {isAdmin && (
@@ -101,10 +105,10 @@ function MobileNav() {
   };
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         onClick={() => setMobileNavOpen(!mobileNavOpen)}
-        className="rounded-lg p-2 text-slate-700 hover:bg-slate-100"
+        className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100"
         aria-label="Toggle menu"
       >
         {mobileNavOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -121,6 +125,9 @@ function MobileNav() {
                 {link.label}
               </button>
             ))}
+            <PublicLink view="about" className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100">
+              About
+            </PublicLink>
             <div className="mt-2 flex flex-col gap-2 border-t border-slate-200 pt-3">
               {user ? (
                 <>

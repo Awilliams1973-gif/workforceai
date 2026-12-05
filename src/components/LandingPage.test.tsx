@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import LandingPage from '@/components/LandingPage';
 import { useAppStore } from '@/lib/store';
 
@@ -23,5 +23,11 @@ describe('LandingPage', () => {
     expect(screen.getByText(/Phone support can be connected when you’re ready/)).toBeTruthy();
     expect(screen.getByText('Illustrative demo: sample business details, pricing, availability, and results.')).toBeTruthy();
     expect(screen.getByText('Sample leads this week')).toBeTruthy();
+  });
+
+  it('does not present unverified plan exclusions as facts', () => {
+    render(<LandingPage />);
+    const row = screen.getByRole('row', { name: /appointment request capture/i });
+    expect(within(row).getByText('Not specified')).toBeInTheDocument();
   });
 });

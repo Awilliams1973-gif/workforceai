@@ -64,6 +64,23 @@ export default function BillingPage() {
         </div>
       )}
 
+      {!sub && (
+        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+          Current plan: <strong>Free</strong> · $0/month
+          <ul className="mt-2 space-y-1 text-slate-600">
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-600" />
+              AI Receptionist on your website
+            </li>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-600" />
+              Lead capture &amp; basic dashboard
+            </li>
+          </ul>
+          <p className="mt-2 text-xs text-slate-500">Subscribe below to upgrade. You can cancel anytime.</p>
+        </div>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2">
         {PLANS.map((plan) => {
           const isCurrent = sub?.plan_name === plan.id;

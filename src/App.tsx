@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase, supabaseConfigured, SUPABASE_CONFIG_MESSAGE } from '@/lib/supabase';
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import { useAppStore, viewFromPath, infoViewPaths } from '@/lib/store';
+import { publicRoutes } from '@/lib/publicRoutes';
 import PublicNav from '@/components/PublicNav';
 import PublicFooter from '@/components/PublicFooter';
 import LandingPage from '@/components/LandingPage';
@@ -61,6 +62,23 @@ function App({ initialPath = '/' }: { initialPath?: string }) {
   const [authError, setAuthError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const [passwordRecovery, setPasswordRecovery] = useState(false);
+
+  useEffect(() => {
+    const path = view === 'home' ? '/' : infoViewPaths[view];
+    const route = publicRoutes.find((item) => item.path === path);
+    if (!route) return;
+    const canonical = `https://planetlion.com${route.path}`;
+    document.title = route.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', route.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      document.querySelector(selector)?.setAttribute('content', route.title);
+    }
+    for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(selector)?.setAttribute('content', route.description);
+    }
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
+  }, [view]);
 
   useEffect(() => {
     const syncViewWithPath = () => {
@@ -376,6 +394,17 @@ function App({ initialPath = '/' }: { initialPath?: string }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'WorkforceAI',
+          url: 'https://planetlion.com/',
+          logo: 'https://planetlion.com/og-image.png',
+          sameAs: ['https://www.facebook.com/profile.php?id=61596729778561'],
+        }).replace(/</g, '\\u003c') }}
+      />
       <PublicNav />
       <main className="flex-1">
         {view === 'audit' ? (
