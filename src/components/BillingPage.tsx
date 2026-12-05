@@ -80,10 +80,10 @@ export default function BillingPage() {
             ))}
           </ul>
           <button
-            disabled
-            className="mt-6 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+            onClick={() => window.location.assign('/dashboard')}
+            className="mt-6 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
           >
-            {sub ? 'Free plan' : 'Current plan'}
+            {sub ? 'Go to dashboard' : 'Get started free'}
           </button>
         </div>
         {PLANS.map((plan) => {
