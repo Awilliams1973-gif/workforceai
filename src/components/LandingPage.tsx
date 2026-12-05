@@ -95,7 +95,6 @@ export default function LandingPage() {
       <HowItWorks />
       <AIEmployeesSection />
       <IndustriesSection />
-      <StatsSection />
       <PricingSection />
       <FAQSection />
       <CTASection />
@@ -159,13 +158,13 @@ export default function LandingPage() {
               <div className="h-3 w-3 rounded-full bg-yellow-400" />
               <div className="h-3 w-3 rounded-full bg-green-400" />
             </div>
-            <span className="ml-2 text-xs font-medium text-slate-500">AI Receptionist — Live Chat</span>
+            <span className="ml-2 text-xs font-medium text-slate-500">AI Receptionist — Example conversation</span>
             <span className="ml-auto flex items-center gap-1 text-xs font-medium text-green-600">
-              <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-              Online
+              Example
             </span>
           </div>
           <div className="space-y-3 p-5">
+            <p className="text-xs text-slate-500">Example conversation with sample business details and pricing.</p>
             <div className="flex justify-end">
               <div className="max-w-[75%] rounded-2xl rounded-tr-sm bg-teal-600 px-4 py-2.5 text-sm text-white">
                 Hi, I have a kitchen pipe leaking. Can someone come today?
@@ -191,17 +190,6 @@ export default function LandingPage() {
             <div className="flex items-center gap-2 rounded-xl bg-teal-50 px-3 py-2 text-xs font-medium text-teal-700">
               <CheckCircle2 className="h-4 w-4" />
               Lead captured · Appointment requested · Pending team confirmation
-            </div>
-          </div>
-        </div>
-        <div className="absolute -bottom-4 -left-4 hidden rounded-xl bg-white p-3 shadow-lg ring-1 ring-slate-200 sm:block">
-          <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-100 text-green-600">
-              <TrendingUp className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-xs text-slate-500">Leads this week</p>
-              <p className="text-sm font-bold text-slate-900">+47</p>
             </div>
           </div>
         </div>
@@ -355,29 +343,6 @@ export default function LandingPage() {
                   <ind.icon className="h-7 w-7" />
                 </div>
                 <p className="mt-3 text-sm font-semibold text-slate-900">{ind.name}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  function StatsSection() {
-    const stats = [
-      { value: '24/7', label: 'Always available' },
-      { value: '<5s', label: 'Average response time' },
-      { value: '0', label: 'Missed calls' },
-      { value: '3x', label: 'More leads captured' },
-    ];
-    return (
-      <section className="bg-teal-700 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <p className="text-4xl font-extrabold text-white sm:text-5xl">{s.value}</p>
-                <p className="mt-2 text-sm font-medium text-teal-100">{s.label}</p>
               </div>
             ))}
           </div>
