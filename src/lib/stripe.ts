@@ -7,13 +7,13 @@ export const PLANS: { id: PlanId; name: string; price: number; features: string[
     id: 'starter',
     name: 'Starter',
     price: 49,
-    features: ['AI receptionist chat widget', 'Lead and appointment capture', 'Knowledge base', '500 conversations per month'],
+    features: ['AI receptionist chat widget', 'Lead and appointment capture', 'Knowledge base'],
   },
   {
     id: 'professional',
     name: 'Professional',
     price: 149,
-    features: ['Everything in Starter', '1,000 conversations per month', 'Priority support'],
+    features: ['Everything in Starter', 'Higher usage limits than Starter', 'Priority support'],
   },
 ];
 
