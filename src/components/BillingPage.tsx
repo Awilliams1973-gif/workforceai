@@ -91,6 +91,9 @@ export default function BillingPage() {
           return (
             <div key={plan.id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
               <h2 className="text-lg font-semibold text-slate-900">{plan.name}</h2>
+              <p className="text-sm text-slate-500">
+                {plan.id === 'starter' ? 'For solo owners getting started' : 'For growing teams with more demand'}
+              </p>
               <p className="mt-1 text-3xl font-bold text-slate-900">
                 ${plan.price}
                 <span className="text-sm font-normal text-slate-500">/month</span>
