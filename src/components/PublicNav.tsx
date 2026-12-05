@@ -66,10 +66,16 @@ export default function PublicNav() {
               Sign in
             </button>
           )}
-          <button onClick={() => setView('audit')} className="btn-primary">
-            <Sparkles className="h-4 w-4" />
-            Free AI Audit
-          </button>
+          {user ? (
+            <button onClick={() => setView('audit')} className="btn-primary">
+              <Sparkles className="h-4 w-4" />
+              Free AI Audit
+            </button>
+          ) : (
+            <button onClick={() => setView('auth')} className="btn-primary">
+              Start free
+            </button>
+          )}
         </div>
 
         <MobileNav />
@@ -140,9 +146,15 @@ function MobileNav() {
                   Sign in
                 </button>
               )}
-              <button onClick={() => { setMobileNavOpen(false); setView('audit'); }} className="btn-primary w-full">
-                Free AI Audit
-              </button>
+              {user ? (
+                <button onClick={() => { setMobileNavOpen(false); setView('audit'); }} className="btn-primary w-full">
+                  Free AI Audit
+                </button>
+              ) : (
+                <button onClick={() => { setMobileNavOpen(false); setView('auth'); }} className="btn-primary w-full">
+                  Start free
+                </button>
+              )}
             </div>
           </nav>
         </div>

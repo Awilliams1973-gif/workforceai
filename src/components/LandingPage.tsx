@@ -125,13 +125,13 @@ export default function LandingPage() {
                 week.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-start">
-                <button type="button" onClick={() => setView('audit')} className="btn-primary w-full text-base sm:w-auto">
+                <button type="button" onClick={() => setView('auth')} className="btn-primary w-full text-base sm:w-auto">
+                  Start free - no credit card
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button type="button" onClick={() => setView('audit')} className="btn-secondary w-full text-base sm:w-auto">
                   <Sparkles className="h-5 w-5" />
                   Get Your Free AI Audit
-                </button>
-                <button type="button" onClick={() => setView('auth')} className="btn-secondary w-full text-base sm:w-auto">
-                  See Live Demo
-                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
               <div className="mt-6 flex items-center gap-4 text-sm text-slate-500">
@@ -444,12 +444,12 @@ export default function LandingPage() {
                 missing and how WorkforceAI can capture them.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <button type="button" onClick={() => setView('audit')} className="btn-primary w-full text-base sm:w-auto">
+                <button type="button" onClick={() => setView('auth')} className="btn-primary w-full text-base sm:w-auto">
+                  Start free - no credit card
+                </button>
+                <button type="button" onClick={() => setView('audit')} className="btn-secondary w-full text-base sm:w-auto">
                   <Sparkles className="h-5 w-5" />
                   Get Your Free AI Audit
-                </button>
-                <button type="button" onClick={() => setView('auth')} className="btn-secondary w-full text-base sm:w-auto">
-                  Get Started
                 </button>
               </div>
               <div className="mt-6 flex flex-col items-center justify-center gap-3 text-sm text-slate-400 sm:flex-row sm:gap-6">
