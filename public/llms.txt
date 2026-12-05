@@ -1,0 +1,16 @@
+# WorkforceAI
+
+> AI employees for local service businesses (plumbing, HVAC, electrical, roofing, contractors, property management). They answer customers, capture leads and record appointment requests 24/7. Your team confirms every appointment request.
+
+## Pricing (USD, billed monthly)
+- Free: $0/mo. AI Receptionist on your website, lead capture and a basic dashboard.
+- Starter: $49/mo. For solo owners getting started. AI receptionist chat widget, lead and appointment capture, knowledge base.
+- Professional: $149/mo. For growing teams with more demand. Everything in Starter, higher usage and priority support.
+
+## Pages
+- [Home](https://planetlion.com/): product overview, pricing and FAQ
+- [About](https://planetlion.com/about)
+- [Refund policy](https://planetlion.com/refund)
+- [Privacy policy](https://planetlion.com/privacy)
+- [Terms of service](https://planetlion.com/terms)
+- [Contact](https://planetlion.com/contact)
