@@ -64,6 +64,13 @@ export default function BillingPage() {
         </div>
       )}
 
+      {!sub && (
+        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+          Current plan: <strong>Free (no paid subscription)</strong>
+          <p className="mt-1 text-xs text-slate-500">Subscribe below to upgrade. You can cancel anytime.</p>
+        </div>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2">
         {PLANS.map((plan) => {
           const isCurrent = sub?.plan_name === plan.id;
