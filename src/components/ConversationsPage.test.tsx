@@ -2,12 +2,18 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ConversationsPage from './ConversationsPage';
 
-const query = vi.hoisted(() => ({ result: { data: [] as object[], error: null } }));
+const query = vi.hoisted(() => ({
+  result: { data: [] as object[], error: null },
+  deleteResult: { data: [{ id: 'conversation' }] as object[], error: null },
+}));
 vi.mock('@/lib/supabase', () => ({
   supabase: {
     from: () => ({
       select: () => ({
         order: () => ({ limit: () => Promise.resolve(query.result) }),
+      }),
+      delete: () => ({
+        eq: () => ({ select: () => Promise.resolve(query.deleteResult) }),
       }),
     }),
   },
@@ -28,6 +34,22 @@ const conversation = {
 describe('ConversationsPage', () => {
   beforeEach(() => {
     query.result = { data: [], error: null };
+    query.deleteResult = { data: [{ id: 'conversation' }], error: null };
+  });
+
+  it('removes a conversation after confirmation and reports a blocked delete', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    query.result.data = [{ ...conversation, business_id: 'business' }];
+    query.deleteResult = { data: [], error: null };
+    render(<ConversationsPage />);
+    await screen.findAllByText('Please contact me');
+    fireEvent.click(screen.getByRole('button', { name: 'Delete conversation' }));
+    expect(await screen.findByText('Unable to delete this conversation. Please try again.')).toBeInTheDocument();
+
+    query.result.data = [];
+    query.deleteResult = { data: [{ id: 'conversation' }], error: null };
+    fireEvent.click(screen.getByRole('button', { name: 'Delete conversation' }));
+    expect(await screen.findByText('No conversations yet')).toBeInTheDocument();
   });
 
   it('shows a captured inquiry without an unsupported chat reply control', async () => {

@@ -14,6 +14,7 @@ import {
   Clock,
   RefreshCw,
   Inbox,
+  Trash2,
 } from 'lucide-react';
 import { LoadingSkeleton } from './LoadingSkeleton';
 
@@ -93,6 +94,24 @@ export default function ConversationsPage() {
     setConversations((prev) =>
       prev.map((c) => (c.id === id ? { ...c, status: 'awaiting_human' } : c))
     );
+  };
+
+  const deleteConversation = async (id: string) => {
+    if (!window.confirm('Delete this conversation and all of its messages? This cannot be undone.')) return;
+    const { data, error: deleteError } = await supabase
+      .from('chat_conversations')
+      .delete()
+      .eq('id', id)
+      .select('id');
+
+    // RLS filters out rows the user may not delete without returning an error.
+    if (deleteError || !data?.length) {
+      setError('Unable to delete this conversation. Please try again.');
+      return;
+    }
+    setError(null);
+    setConversations((prev) => prev.filter((c) => c.id !== id));
+    setActiveId(null);
   };
 
   const sendMessage = async () => {
@@ -242,6 +261,13 @@ export default function ConversationsPage() {
               </div>
             </div>
             <div className="flex items-center gap-2">
+              <button
+                onClick={() => deleteConversation(active.id)}
+                aria-label="Delete conversation"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
               {active.business_id ? null : humanTakeover[active.id] ? (
                 <span className="badge bg-blue-100 text-blue-700">
                   <UserCircle className="h-3 w-3" />
