@@ -255,7 +255,12 @@ export default function LeadsPage() {
         </button>
       </div>
 
-      {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+      {error && (
+        <div role="alert" className="flex items-center justify-between gap-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          <span>{error}</span>
+          <button type="button" onClick={() => void fetchLeads()} className="font-medium underline">Retry</button>
+        </div>
+      )}
 
       {/* Toolbar */}
       <div className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
