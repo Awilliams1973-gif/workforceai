@@ -175,7 +175,10 @@ export default function ConversationsPage() {
         </div>
         <div className="flex-1 overflow-y-auto">
           {error && !active && (
-            <p role="alert" className="border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700">{error}</p>
+            <p role="alert" className="flex items-center justify-between gap-2 border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700">
+              <span>{error}</span>
+              <button type="button" onClick={() => void fetchConversations()} className="font-medium underline">Retry</button>
+            </p>
           )}
           {loading ? (
             <LoadingSkeleton variant="list" rows={6} label="Loading conversations" />

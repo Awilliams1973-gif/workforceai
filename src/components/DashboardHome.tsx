@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAppStore } from '@/lib/store';
 import { demoEmployees } from '@/lib/demo-data';
@@ -79,6 +79,24 @@ export default function DashboardHome() {
   const [dataError, setDataError] = useState<string | null>(null);
   const [checkoutMsg, setCheckoutMsg] = useState<{ type: 'success' | 'cancel'; text: string } | null>(null);
 
+  const loadSummary = useCallback(async () => {
+    setDataError(null);
+    try {
+      const { data, error } = await supabase.rpc('get_dashboard_summary');
+      if (error || !data) {
+        console.error('Dashboard data load error:', error);
+        setDataError('Some dashboard data could not be loaded. Please try again in a moment.');
+      } else {
+        setSummary({ ...emptySummary, ...(data as Partial<DashboardSummary>) });
+      }
+    } catch (err) {
+      console.error('Dashboard data fetch failed:', err);
+      setDataError('Unable to load dashboard data right now.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('checkout') === 'success') {
@@ -89,23 +107,8 @@ export default function DashboardHome() {
       window.history.replaceState({}, '', window.location.pathname);
     }
 
-    (async () => {
-      try {
-        const { data, error } = await supabase.rpc('get_dashboard_summary');
-        if (error || !data) {
-          console.error('Dashboard data load error:', error);
-          setDataError('Some dashboard data could not be loaded. Please try again in a moment.');
-        } else {
-          setSummary({ ...emptySummary, ...(data as Partial<DashboardSummary>) });
-        }
-      } catch (err) {
-        console.error('Dashboard data fetch failed:', err);
-        setDataError('Unable to load dashboard data right now.');
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
+    void loadSummary();
+  }, [loadSummary]);
 
   const newLeads = Number(summary.new_leads);
   const totalLeads = Number(summary.total_leads);
@@ -133,8 +136,9 @@ export default function DashboardHome() {
         </div>
       )}
       {dataError && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700">
-          {dataError}
+        <div role="alert" className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700">
+          <span>{dataError}</span>
+          <button type="button" onClick={() => void loadSummary()} className="font-medium underline">Retry</button>
         </div>
       )}
       <div>
