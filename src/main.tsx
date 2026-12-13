@@ -24,6 +24,7 @@ if (import.meta.env.VITE_SENTRY_DSN) {
     dsn: import.meta.env.VITE_SENTRY_DSN,
     environment: import.meta.env.MODE,
     integrations: [
+      Sentry.browserTracingIntegration(),
       Sentry.replayIntegration({
         maskAllText: true,  // Mask all text in replays
         blockAllMedia: true,
