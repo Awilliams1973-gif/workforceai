@@ -32,7 +32,7 @@ if (import.meta.env.VITE_SENTRY_DSN) {
       }),
     ],
     tracesSampleRate: import.meta.env.MODE === 'production' ? 0.1 : 1.0,
-    replaysSessionSampleRate: 0.1,
+    replaysSessionSampleRate: 0.01,
     replaysOnErrorSampleRate: 1.0,
     // Redact sensitive data before sending to Sentry
     beforeSend(event) {
