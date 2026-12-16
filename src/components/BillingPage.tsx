@@ -35,7 +35,8 @@ export default function BillingPage() {
     try {
       await startCheckout(planId);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not start checkout.');
+      console.error('Checkout error:', err);
+      setError('Could not start checkout. Please try again.');
       setPending(null);
     }
   };

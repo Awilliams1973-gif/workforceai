@@ -77,6 +77,55 @@ test.describe('dashboard error scenarios', () => {
     await expect(page.getByText(technicalDetails)).toHaveCount(0);
   });
 
+  test('failed appointment creation shows a generic message, not the database error', async ({ page }) => {
+    await signIn(page);
+    await openPage(page, 'Appointments', 'Appointments');
+
+    await page.route('**/rest/v1/appointments**', (route) => {
+      if (route.request().method() !== 'POST') return route.continue();
+      return route.fulfill({
+        status: 400,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          code: '23514',
+          message: 'new row for relation "appointments" violates check constraint "appointments_status_check"',
+        }),
+      });
+    });
+
+    await page.getByRole('button', { name: 'Add Appointment' }).first().click();
+    await page.getByPlaceholder('John Smith').fill('E2E Error Path');
+    await page.getByPlaceholder('(555) 123-4567').fill('(202) 555-0143');
+    await page.getByPlaceholder('Emergency leak repair').fill('E2E synthetic service');
+    await page.locator('input[type="date"]').fill(new Date(Date.now() + 86_400_000).toISOString().slice(0, 10));
+    await page.locator('input[type="time"]').fill('10:00');
+    await page.getByRole('button', { name: 'Add Appointment' }).last().click();
+
+    await expect(page.getByText('Unable to add appointment. Please try again.')).toBeVisible();
+    await expect(page.getByText(technicalDetails)).toHaveCount(0);
+  });
+
+  test('failed checkout shows a generic message', async ({ page }) => {
+    await signIn(page);
+
+    await page.route('**/rest/v1/subscriptions**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+    );
+    await page.route('**/functions/v1/stripe-checkout**', (route) =>
+      route.fulfill({
+        status: 500,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'No such price: price_123 at stripe.internal' }),
+      }),
+    );
+
+    await openPage(page, 'Plans & Billing', 'Plans & Billing');
+    await page.getByRole('button', { name: 'Subscribe to Starter' }).click();
+
+    await expect(page.getByRole('alert')).toHaveText('Could not start checkout. Please try again.');
+    await expect(page.getByText(/price_123|stripe\.internal/)).toHaveCount(0);
+  });
+
   test('dashboard home shows a friendly message when summary data fails', async ({ page }) => {
     await page.route('**/rest/v1/**', (route) => route.abort('connectionfailed'));
     await signIn(page);

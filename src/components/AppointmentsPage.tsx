@@ -162,7 +162,7 @@ export default function AppointmentsPage() {
 
       if (insertError || !data) {
         console.error('Appointment insert error:', insertError);
-        setError(insertError?.message || 'Unable to add appointment. Please try again.');
+        setError('Unable to add appointment. Please try again.');
         return;
       }
 
@@ -170,7 +170,7 @@ export default function AppointmentsPage() {
       setShowAddForm(false);
     } catch (err) {
       console.error('Add appointment error:', err);
-      setError(err instanceof Error ? err.message : 'Unable to add appointment. Please try again.');
+      setError('Unable to add appointment. Please try again.');
     }
   };
 
