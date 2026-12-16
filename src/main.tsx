@@ -1,7 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Analytics } from '@vercel/analytics/react';
-import { analytics } from '@heycatch/sdk';
 import GoogleAnalytics from './components/GoogleAnalytics';
 import * as Sentry from '@sentry/react';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -10,13 +9,24 @@ import { infoViewPaths } from './lib/store';
 import App from './App.tsx';
 import './index.css';
 
-analytics.init({
-  projectKey: 'hck_pk_-7hmza6Z-I1thxLPy_BaarVgSY-y8-n_',
-  install: {
-    framework: 'vite-react',
-    frameworkVersion: '18',
-    agent: 'other',
-  },
+// Analytics and session replay are heavy and not needed for first paint, so load them once the page is idle.
+const whenIdle = (callback: () => void) => {
+  const run = () => (window.requestIdleCallback ? window.requestIdleCallback(callback, { timeout: 5000 }) : setTimeout(callback, 2000));
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run, { once: true });
+};
+
+whenIdle(() => {
+  void import('@heycatch/sdk').then(({ analytics }) => {
+    analytics.init({
+      projectKey: 'hck_pk_-7hmza6Z-I1thxLPy_BaarVgSY-y8-n_',
+      install: {
+        framework: 'vite-react',
+        frameworkVersion: '18',
+        agent: 'other',
+      },
+    });
+  });
 });
 
 // Initialize Sentry if DSN is provided
@@ -24,13 +34,7 @@ if (import.meta.env.VITE_SENTRY_DSN) {
   Sentry.init({
     dsn: import.meta.env.VITE_SENTRY_DSN,
     environment: import.meta.env.MODE,
-    integrations: [
-      Sentry.browserTracingIntegration(),
-      Sentry.replayIntegration({
-        maskAllText: true,  // Mask all text in replays
-        blockAllMedia: true,
-      }),
-    ],
+    integrations: [Sentry.browserTracingIntegration()],
     tracesSampleRate: import.meta.env.MODE === 'production' ? 0.1 : 1.0,
     replaysSessionSampleRate: 0.01,
     replaysOnErrorSampleRate: 1.0,
@@ -84,6 +88,17 @@ if (import.meta.env.VITE_SENTRY_DSN) {
       
       return event;
     },
+  });
+
+  whenIdle(() => {
+    void import('./lib/sentryReplay').then(({ replayIntegration }) => {
+      Sentry.addIntegration(
+        replayIntegration({
+          maskAllText: true, // Mask all text in replays
+          blockAllMedia: true,
+        }),
+      );
+    });
   });
 }
 

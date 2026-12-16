@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { supabase, supabaseConfigured, SUPABASE_CONFIG_MESSAGE } from '@/lib/supabase';
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import { useAppStore, viewFromPath, infoViewPaths } from '@/lib/store';
@@ -7,18 +7,6 @@ import PublicNav from '@/components/PublicNav';
 import PublicFooter from '@/components/PublicFooter';
 import LandingPage from '@/components/LandingPage';
 import AuditPage from '@/components/AuditPage';
-import AuthPage from '@/components/AuthPage';
-import DashboardLayout from '@/components/DashboardLayout';
-import DashboardHome from '@/components/DashboardHome';
-import LeadsPage from '@/components/LeadsPage';
-import AppointmentsPage from '@/components/AppointmentsPage';
-import ReceptionistPage from '@/components/ReceptionistPage';
-import ConversationsPage from '@/components/ConversationsPage';
-import KnowledgePage from '@/components/KnowledgePage';
-import BillingPage from '@/components/BillingPage';
-import AIEmployeePage from '@/components/AIEmployeePage';
-import SettingsPage from '@/components/SettingsPage';
-import AuditLeadsPage from '@/components/AuditLeadsPage';
 import ChatWidget from '@/components/ChatWidget';
 import NotFoundPage from '@/components/NotFoundPage';
 import InfoPages from '@/components/InfoPages';
@@ -31,6 +19,23 @@ import {
   KnowledgeErrorBoundary,
 } from '@/components/SectionErrorBoundaries';
 import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
+
+const AuthPage = lazy(() => import('@/components/AuthPage'));
+const DashboardLayout = lazy(() => import('@/components/DashboardLayout'));
+const DashboardHome = lazy(() => import('@/components/DashboardHome'));
+const LeadsPage = lazy(() => import('@/components/LeadsPage'));
+const AppointmentsPage = lazy(() => import('@/components/AppointmentsPage'));
+const ReceptionistPage = lazy(() => import('@/components/ReceptionistPage'));
+const ConversationsPage = lazy(() => import('@/components/ConversationsPage'));
+const KnowledgePage = lazy(() => import('@/components/KnowledgePage'));
+const BillingPage = lazy(() => import('@/components/BillingPage'));
+const AIEmployeePage = lazy(() => import('@/components/AIEmployeePage'));
+const SettingsPage = lazy(() => import('@/components/SettingsPage'));
+const AuditLeadsPage = lazy(() => import('@/components/AuditLeadsPage'));
+
+function RouteFallback() {
+  return <div role="status" className="flex min-h-screen items-center justify-center text-sm text-slate-500">Loading…</div>;
+}
 
 const dashboardViews = [
   'dashboard',
@@ -325,11 +330,13 @@ function App({ initialPath = '/' }: { initialPath?: string }) {
   // Auth page — standalone, no nav/footer
   if (view === 'auth') {
     return (
-      <AuthPage
-        initialMode={appState.authMode}
-        passwordRecovery={passwordRecovery}
-        onPasswordRecoveryComplete={() => setPasswordRecovery(false)}
-      />
+      <Suspense fallback={<RouteFallback />}>
+        <AuthPage
+          initialMode={appState.authMode}
+          passwordRecovery={passwordRecovery}
+          onPasswordRecoveryComplete={() => setPasswordRecovery(false)}
+        />
+      </Suspense>
     );
   }
 
@@ -337,16 +344,19 @@ function App({ initialPath = '/' }: { initialPath?: string }) {
   if (dashboardViews.includes(view)) {
     if (!user) {
       return (
-        <AuthPage
-          passwordRecovery={passwordRecovery}
-          onPasswordRecoveryComplete={() => setPasswordRecovery(false)}
-        />
+        <Suspense fallback={<RouteFallback />}>
+          <AuthPage
+            passwordRecovery={passwordRecovery}
+            onPasswordRecoveryComplete={() => setPasswordRecovery(false)}
+          />
+        </Suspense>
       );
     }
     if (view === 'audit-leads' && !isAdmin) {
       return <AccessDeniedPage onBack={() => setView('dashboard')} />;
     }
     return (
+      <Suspense fallback={<RouteFallback />}>
       <DashboardLayout>
         <GridErrorBoundary>
           {view === 'dashboard' && <DashboardHome />}
@@ -389,6 +399,7 @@ function App({ initialPath = '/' }: { initialPath?: string }) {
           {view === 'audit-leads' && isAdmin && <AuditLeadsPage />}
         </SectionErrorBoundary>
       </DashboardLayout>
+      </Suspense>
     );
   }
 
