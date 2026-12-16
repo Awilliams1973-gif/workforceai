@@ -153,14 +153,40 @@ const main = async () => {
   console.log('PASS: business B cannot read business A profile, business, or memberships');
 
   const [chatConversations, chatMessages] = await Promise.all([
-    accountB.client.from('chat_conversations').select('id').limit(1),
-    accountB.client.from('chat_messages').select('id').limit(1),
+    accountB.client.from('chat_conversations').select('id, business_id').limit(1000),
+    accountB.client.from('chat_messages').select('id, conversation_id').limit(1000),
   ]);
-  assertResult(chatConversations, 'Checking non-admin conversation access');
-  assertResult(chatMessages, 'Checking non-admin chat message access');
-  assert(chatConversations.data.length === 0, 'A non-admin could read chat conversations.');
-  assert(chatMessages.data.length === 0, 'A non-admin could read chat messages.');
-  console.log('PASS: non-admin staging account cannot read chat conversations or messages');
+  const legacyChatSchema = chatConversations.error?.code === '42703';
+  if (legacyChatSchema) {
+    // Production without the customer-inquiry pilot migration: no member read policy exists.
+    const [legacyConversations, legacyMessages] = await Promise.all([
+      accountB.client.from('chat_conversations').select('id').limit(1),
+      accountB.client.from('chat_messages').select('id').limit(1),
+    ]);
+    assert(
+      assertResult(legacyConversations, 'Checking non-admin conversation access').length === 0,
+      'A non-admin could read chat conversations.',
+    );
+    assert(
+      assertResult(legacyMessages, 'Checking non-admin chat message access').length === 0,
+      'A non-admin could read chat messages.',
+    );
+    console.log('PASS: non-admin account cannot read chat data (pre-pilot schema)');
+  } else {
+  const visibleConversations = assertResult(chatConversations, 'Checking non-admin conversation access');
+  const visibleMessages = assertResult(chatMessages, 'Checking non-admin chat message access');
+  // Members may read chats for their own businesses only.
+  assert(
+    visibleConversations.every((row) => businessIdsB.includes(row.business_id)),
+    'A non-admin could read chat conversations outside their own businesses.',
+  );
+  const visibleConversationIds = new Set(visibleConversations.map((row) => row.id));
+  assert(
+    visibleMessages.every((row) => visibleConversationIds.has(row.conversation_id)),
+    'A non-admin could read chat messages outside their own businesses.',
+  );
+  console.log('PASS: non-admin staging account can only read chat data for its own businesses');
+  }
 
   const testSessionId = crypto.randomUUID();
   const conversationInsert = await accountB.client.from('chat_conversations').insert({
