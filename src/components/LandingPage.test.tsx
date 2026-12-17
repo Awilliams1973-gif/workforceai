@@ -25,6 +25,19 @@ describe('LandingPage', () => {
     expect(screen.getByText('Sample leads this week')).toBeTruthy();
   });
 
+  it('uses WebApplication structured data rather than Merchant Product offers', () => {
+    const { container } = render(<LandingPage />);
+    const scripts = container.querySelectorAll('script[type="application/ld+json"]');
+    const data = JSON.parse(scripts[0].textContent || '{}');
+    const graph = data['@graph'] as Array<Record<string, unknown>>;
+    const application = graph.find((node) => node['@type'] === 'WebApplication');
+
+    expect(application).toBeDefined();
+    expect(application?.['applicationCategory']).toBe('BusinessApplication');
+    expect(application?.['offers']).toBeUndefined();
+    expect(graph.some((node) => node['@type'] === 'Product')).toBe(false);
+  });
+
   it('does not present unverified plan exclusions as facts', () => {
     render(<LandingPage />);
     const row = screen.getByRole('row', { name: /appointment request capture/i });

@@ -29,7 +29,16 @@ try {
     server.ssrLoadModule('/src/lib/publicRoutes.ts'),
   ]);
 
+  const titles = new Set();
   for (const route of publicRoutes) {
+    const titleLength = route.title.length;
+    if (titleLength < 30 || titleLength > 60) {
+      throw new Error(`SEO title for ${route.path} is ${titleLength} characters; expected 30–60.`);
+    }
+    if (titles.has(route.title)) {
+      throw new Error(`Duplicate SEO title for ${route.path}: ${route.title}`);
+    }
+    titles.add(route.title);
     useAppStore.setState({
       view: viewFromPath(route.path),
       user: null,
@@ -48,6 +57,17 @@ try {
     html = replaceMeta(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${canonical}" />`);
     html = replaceMeta(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${route.title}" />`);
     html = replaceMeta(html, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${route.description}" />`);
+    const pageStructuredData = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: route.title,
+      headline: route.title,
+      description: route.description,
+      url: canonical,
+      mainEntityOfPage: canonical,
+    };
+    const structuredDataScript = `<script type="application/ld+json">${JSON.stringify(pageStructuredData).replace(/</g, '\\u003c')}</script>`;
+    html = html.replace('</head>', `${structuredDataScript}</head>`);
 
     const outputPath = path.join(outputRoot, route.output);
     await mkdir(path.dirname(outputPath), { recursive: true });

@@ -43,8 +43,8 @@ function BotFailureFaq() {
   return (
     <Section title="What if the AI can’t answer a question?">
       <p>
-        It hands the conversation to you or your team with a full summary, and you can take over anytime from the
-        conversation center. The AI only records appointment requests; nothing is confirmed until your team confirms it.
+        The AI passes difficult conversations to your team with a summary. You can take over from the
+        conversation center. It records appointment requests only. Your team confirms each request before it becomes a booking.
       </p>
     </Section>
   );
@@ -109,9 +109,9 @@ function VsAnsweringService() {
   return (
     <>
       <p className="text-lg leading-relaxed text-slate-700">
-        A human answering service puts a person on the phone for you. WorkforceAI answers customers with AI and hands
-        anything it can’t handle back to you. Here is how they compare for a plumbing, HVAC, electrical or roofing
-        business.
+        A human answering service puts a person on the phone for you. WorkforceAI uses AI to answer website inquiries.
+        It passes requests it cannot handle to your team. This page compares both options for plumbing, HVAC, electrical,
+        and roofing businesses.
       </p>
       <Section title="Side by side">
         <CompareTable
@@ -129,9 +129,9 @@ function VsAnsweringService() {
       </Section>
       <Section title="When a human service is the better fit">
         <p>
-          If most of your leads call by phone and you need a real person to talk through each call, a human service
-          covers that. Many owners start with WorkforceAI’s free plan on their website and keep their current phone
-          setup until they’re ready to change it.
+          A human service may fit if most leads call and each caller needs a person.
+          WorkforceAI starts with website chat. You can keep your current phone setup
+          while you try it.
         </p>
       </Section>
       <BotFailureFaq />

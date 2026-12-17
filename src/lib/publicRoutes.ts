@@ -10,13 +10,13 @@ export const publicRoutes: { path: string; output: string; title: string; descri
   {
     path: '/about',
     output: 'about/index.html',
-    title: 'About WorkforceAI',
+    title: 'AI for Local Service Businesses | About WorkforceAI',
     description: 'Learn how WorkforceAI helps local service businesses respond to customers, capture leads, and manage appointment requests.',
   },
   {
     path: '/privacy',
     output: 'privacy/index.html',
-    title: 'Privacy Policy — WorkforceAI',
+    title: 'WorkforceAI Privacy Policy | Data and Security',
     description: 'Read how WorkforceAI handles and protects information.',
   },
   {
@@ -28,7 +28,7 @@ export const publicRoutes: { path: string; output: string; title: string; descri
   {
     path: '/refund',
     output: 'refund/index.html',
-    title: 'Refund Policy — WorkforceAI',
+    title: 'WorkforceAI Refund Policy | Billing and Refunds',
     description: 'Review the WorkforceAI refund policy.',
   },
   {
@@ -55,7 +55,7 @@ export const publicRoutes: { path: string; output: string; title: string; descri
   {
     path: '/changelog',
     output: 'changelog/index.html',
-    title: 'WorkforceAI Changelog',
+    title: 'WorkforceAI Changelog | Product Updates and Releases',
     description: 'Dated list of what has shipped in WorkforceAI.',
   },
 ];

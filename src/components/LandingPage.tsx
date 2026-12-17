@@ -110,18 +110,14 @@ export default function LandingPage() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Product',
+        '@type': 'WebApplication',
         name: 'WorkforceAI',
         description:
           'AI employees for local service businesses that answer customers, capture leads and record appointment requests 24/7.',
-        brand: { '@type': 'Brand', name: 'WorkforceAI' },
-        offers: plans.map((p) => ({
-          '@type': 'Offer',
-          name: p.name,
-          price: String(p.price),
-          priceCurrency: 'USD',
-          url: 'https://planetlion.com/#pricing',
-        })),
+        url: 'https://planetlion.com/',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        featureList: ['Website chat responses', 'Lead capture', 'Appointment request capture', 'Business knowledge base'],
       },
       {
         '@type': 'FAQPage',
