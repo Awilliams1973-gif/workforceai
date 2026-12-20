@@ -5,10 +5,18 @@ import { parseOptions, percentile, runLoad } from './load-test.mjs';
 
 test('defaults to local and rejects production or unapproved remote targets', () => {
   assert.equal(parseOptions([]).concurrency, 10);
-  assert.throws(() => parseOptions(['--url', 'https://planetlion.com', '--allow-remote']), /Production/);
-  assert.throws(() => parseOptions(['--url', 'https://www.planetlion.com']), /Production/);
+  assert.throws(() => parseOptions(['--url', 'https://planetlion.com', '--allow-remote']), /explicit --allow-production/);
+  assert.throws(() => parseOptions(['--url', 'https://www.planetlion.com']), /explicit --allow-production/);
   assert.throws(() => parseOptions(['--url', 'https://example.com']), /--allow-remote/);
   assert.equal(parseOptions(['--url', 'https://example.com', '--allow-remote']).url, 'https://example.com');
+});
+
+test('allows only bounded explicit public production checks', () => {
+  assert.equal(parseOptions(['--url', 'https://planetlion.com', '--allow-production', '--concurrency', '20']).allowProduction, true);
+  assert.throws(() => parseOptions(['--url', 'https://planetlion.com', '--allow-production', '--concurrency', '21']), /limited to 20/);
+  assert.throws(() => parseOptions(['--url', 'https://planetlion.com', '--allow-production', '--duration', '11']), /10 seconds/);
+  assert.throws(() => parseOptions(['--url', 'https://www.planetlion.com', '--allow-production']), /canonical URL/);
+  assert.throws(() => parseOptions(['--allow-production']), /canonical URL/);
 });
 
 test('bounds options and rejects non-origin URLs', () => {

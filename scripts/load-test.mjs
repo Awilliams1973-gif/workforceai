@@ -7,11 +7,11 @@ const localHosts = new Set(['localhost', '127.0.0.1', '[::1]']);
 const productionHosts = new Set(['planetlion.com', 'www.planetlion.com']);
 
 export function parseOptions(args) {
-  const options = { url: 'http://127.0.0.1:4173', concurrency: 10, duration: 10, timeout: 5, allowRemote: false };
+  const options = { url: 'http://127.0.0.1:4173', concurrency: 10, duration: 10, timeout: 5, allowRemote: false, allowProduction: false };
   for (let index = 0; index < args.length; index++) {
     const flag = args[index];
-    if (flag === '--allow-remote') {
-      options.allowRemote = true;
+    if (flag === '--allow-remote' || flag === '--allow-production') {
+      options[flag === '--allow-remote' ? 'allowRemote' : 'allowProduction'] = true;
       continue;
     }
     if (!['--url', '--concurrency', '--duration', '--timeout'].includes(flag)) {
@@ -35,9 +35,19 @@ export function parseOptions(args) {
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash || url.pathname !== '/') {
     throw new Error('--url must be an HTTP(S) origin without credentials, a path, query, or fragment');
   }
-  if (productionHosts.has(url.hostname)) throw new Error('Production is not a supported load-test target.');
+  if (options.allowProduction && url.origin !== 'https://planetlion.com') {
+    throw new Error('--allow-production requires the canonical URL https://planetlion.com.');
+  }
+  if (productionHosts.has(url.hostname)) {
+    if (!options.allowProduction || url.origin !== 'https://planetlion.com') {
+      throw new Error('Production requires --url https://planetlion.com and explicit --allow-production.');
+    }
+    if (options.concurrency > 20 || options.duration > 10) {
+      throw new Error('Public production checks are limited to 20 concurrent requests and 10 seconds.');
+    }
+  }
   if (!localHosts.has(url.hostname) && !options.allowRemote) {
-    throw new Error('Remote targets require --allow-remote; use an approved non-production URL.');
+    if (!options.allowProduction) throw new Error('Remote targets require --allow-remote; use an approved non-production URL.');
   }
   return { ...options, url: url.origin };
 }

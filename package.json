@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
     "test:load": "node scripts/load-test.mjs",
+    "test:load:staging": "node scripts/staging-load-test.mjs",
     "test:coverage": "vitest --coverage"
   },
   "dependencies": {
