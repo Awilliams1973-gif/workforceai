@@ -28,6 +28,25 @@ describe('TurnstileWidget', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Security verification could not load');
   });
 
+  it('replaces a failed script when retrying', async () => {
+    const renderWidget = vi.fn(() => 'widget-id');
+    render(<TurnstileWidget onToken={vi.fn()} siteKey="test-site-key" />);
+
+    const first = document.getElementById('cloudflare-turnstile-script')!;
+    fireEvent.error(first);
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(first.isConnected).toBe(false);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Retry security check' }));
+    const second = document.getElementById('cloudflare-turnstile-script')!;
+    expect(second).not.toBe(first);
+    window.turnstile = { render: renderWidget };
+    fireEvent.load(second);
+
+    await waitFor(() => expect(renderWidget).toHaveBeenCalledOnce());
+    expect(screen.getByText('Complete the security check to send a message.')).toBeInTheDocument();
+  });
+
   it('renders the widget and reports a verified token', async () => {
     const onToken = vi.fn();
     let verify: ((token: string) => void) | undefined;
@@ -54,5 +73,39 @@ describe('TurnstileWidget', () => {
 
     expect(onToken).toHaveBeenCalledWith('valid-test-token');
     expect(await screen.findByText('Security check complete. You can send your message.')).toBeInTheDocument();
+  });
+
+  it('preserves a synchronous token and ignores callbacks after unmount', async () => {
+    const onToken = vi.fn();
+    let lateCallback: ((token: string) => void) | undefined;
+    window.turnstile = {
+      render: (_container, options) => {
+        lateCallback = options.callback;
+        options.callback('synchronous-token');
+        return 'widget-id';
+      },
+      remove: vi.fn(),
+    };
+    const { unmount } = render(<TurnstileWidget onToken={onToken} siteKey="test-site-key" />);
+
+    expect(await screen.findByText('Security check complete. You can send your message.')).toBeInTheDocument();
+    expect(onToken).toHaveBeenCalledWith('synchronous-token');
+    unmount();
+    act(() => lateCallback?.('stale-token'));
+    expect(onToken).not.toHaveBeenCalledWith('stale-token');
+    expect(window.turnstile.remove).toHaveBeenCalledWith('widget-id');
+  });
+
+  it('shows an error if rendering throws and can retry the existing API', async () => {
+    const renderWidget = vi.fn()
+      .mockImplementationOnce(() => { throw new Error('Cannot render'); })
+      .mockReturnValue('widget-id');
+    window.turnstile = { render: renderWidget, remove: vi.fn() };
+    render(<TurnstileWidget onToken={vi.fn()} siteKey="test-site-key" />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Security verification could not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Retry security check' }));
+    await waitFor(() => expect(renderWidget).toHaveBeenCalledTimes(2));
+    expect(screen.getByText('Complete the security check to send a message.')).toBeInTheDocument();
   });
 });

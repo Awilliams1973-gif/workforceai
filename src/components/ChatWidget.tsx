@@ -270,7 +270,7 @@ export default function ChatWidget() {
           </div>
 
           {/* Messages */}
-          <div ref={scrollRef} aria-live="polite" aria-label="Chat messages" className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4">
+          <div ref={scrollRef} aria-live="polite" aria-label="Chat messages" className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -329,7 +329,7 @@ export default function ChatWidget() {
           </div>
 
           {/* Input */}
-          <div className="border-t border-slate-200 bg-white p-3">
+          <div className="max-h-[65%] shrink-0 overflow-y-auto border-t border-slate-200 bg-white p-3">
             {!turnstileEnabled && (
               <p role="alert" className="mb-2 text-xs text-red-700">
                 Chat security verification is unavailable. Please contact the WorkforceAI team.
@@ -340,7 +340,7 @@ export default function ChatWidget() {
                 Verify before sending
               </button>
             )}
-            {turnstileEnabled && verificationStarted && <TurnstileWidget onToken={setTurnstileToken} />}
+            {turnstileEnabled && verificationStarted && <TurnstileWidget onToken={setTurnstileToken} responsive />}
             <div className="flex items-center gap-2">
               <input
                 ref={inputRef}
